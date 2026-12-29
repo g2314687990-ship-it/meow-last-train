@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<title>猫猫末班车 2.1 · 两关挑战</title>
+<title>猫猫末班车 2.1.1 · 两关挑战</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#4b478d">
@@ -396,13 +396,114 @@ footer button .uses{padding:2px 5px;font-size:14px}
 #sheet button{touch-action:manipulation}
 #sheet button:focus-visible,#quick button:focus-visible,#route:focus-visible{outline:3px solid #04836a;outline-offset:-3px}
 
+
+/* Normal queues keep the same geometry. Full seats with a legal launch are a green state. */
+#panel.fullPlayable #row{background:#e5f7de;border-bottom-color:#94cbbb}
+.fullPlayable #message b,.fullPlayable #seatLabel{color:#00624f}
+#panel.fullPlayable .lane.express,.explaining .lane.directOK{background:#d0f6d8;border-color:#088466;box-shadow:inset 0 0 0 1px #088466}
+.fullPlayable .lane.express .stackcat:first-child:after{border-color:#05815c}
+.fullPlayable .lane.express:before,.explaining .lane.directOK:before{content:"";clip-path:polygon(50% 0,100% 58%,70% 58%,70% 100%,30% 100%,30% 58%,0 58%);width:18px;height:15px;background:#087f56;top:1px;transform:none}
+#message{line-height:1.43}
+#message b{font-size:17px}
+#sheet.sheet-welcome .linkAction.half{height:37px}
+#studyHead,#studyFoot{display:none}
+.explaining header,.explaining #route,.explaining footer,.explaining #quick{display:none}
+#panel.explaining #studyHead{display:flex;align-items:center;justify-content:space-between;background:#423454;color:#fff9e9;height:66px;padding:6px 15px;gap:8px}
+#panel.jam #studyHead{background:#68364a}
+#studyHead .eventTitle{display:grid;line-height:1.28;gap:2px}
+#studyHead strong{font-size:21px;letter-spacing:.4px;font-weight:950}
+#studyHead small{font-size:13px;font-weight:550;color:#f5dcc0}
+#studyHead .outline{display:flex;align-items:center;justify-content:center;gap:5px;background:#fff8e3;padding:0 14px;color:#463047;min-width:108px;height:39px;border:2px solid #35253e;box-shadow:0 2px #2e223a;border-radius:14px;font-size:16px;font-weight:900}
+#studyHead .outline svg{width:18px;height:18px;fill:#ee885b}
+.explaining #station{height:127px}
+.explaining .window.missingCat{border-color:#3b2a47;background:#4c4264;box-shadow:inset 0 0 0 2px #fff1ad,inset 0 5px #766080}
+.explaining #row{height:84px}
+.explaining #row.jamRow{background:#ffe2cc;border-color:#da8c76}
+.explaining .jamRow #message b,.explaining .jamRow #seatLabel{color:#962c2c}
+.explaining #row.safeRow{background:#e0f7d9;border-color:#7bb69b}
+.explaining .safeRow #message b,.explaining .safeRow #seatLabel{color:#04604f}
+.explaining #message{font-size:15px;line-height:1.5}
+.explaining #message b{font-size:19px}
+.explaining #seats.noSpace .seat:before{border-style:solid;background:#ffdb9b;border-color:#bc7550}
+.explaining .jamRow #seats.noSpace .seat:before{background:#ffd5bd;border-color:#b64839}
+.explaining .safeRow #seats.noSpace .seat:before{background:#ffe9ac;border-color:#997440}
+.explaining #seats .seat.justSat:before{box-shadow:0 0 0 2px #c44132}
+.explaining .safeRow #seats .seat.justSat:before{box-shadow:0 0 0 2px #23946b}
+.explaining .window.justRode{box-shadow:inset 0 0 0 3px #ffed86}
+.explaining #progress.storyBand{height:34px;font-size:15px;letter-spacing:.1px;line-height:1.3;justify-content:center;gap:8px;color:#473755;background:#ffe9ad;text-align:center;font-weight:850}
+.explaining #progress.stuck{color:#842f27;background:#ffeedf}
+.explaining #progress.allowed{color:#115b42;background:#ceeed6}
+.explaining #progress.linkedMark{color:#573680;background:#ede3ff}
+.focusRing{display:inline-block;width:17px;height:17px;border-radius:50%;border:3px solid #3674bf;background:#cce4ff;box-shadow:inset 0 0 0 2px #fff}
+#panel.explaining #queues{height:calc(282px + var(--more));gap:5px;padding:4px 8px 5px}
+#panel.explaining .lane{padding:17px 0 16px;cursor:default}
+.explaining .lane[disabled]{opacity:1}
+.explaining .lane[disabled]:not(.empty){color:inherit;background:#ffefd6}
+.explaining .lane[disabled].empty{opacity:.56}
+.explaining .lane[disabled]:hover .stackcat:first-child>svg,.explaining .lane[disabled]:active .stackcat:first-child{transform:none}
+#panel.explaining .lane:after{font-size:14px;bottom:0;line-height:1.28}
+#panel.explaining .lane.sealed:before{content:'×';font:900 18px/.9 Arial;color:#b8352d;clip-path:none;top:0;width:auto;height:auto;background:none}
+.explaining .sealed .stackcat:first-child:not(.duo):before{background:#f5d6bc;border-color:#bb866d}
+.explaining .lane.sealed .stackcat:not(:first-child):not(.wanted):not(.inFront)>svg{opacity:.52}
+#panel.explaining .lane.showsTarget{background:#fff1c6;border-color:#986641}
+.explaining .lane .stackcat.wanted{z-index:4}
+.explaining .lane .stackcat.wanted:after{content:"";position:absolute;inset:-1px 1px;border:3px solid #2963a4;border-radius:11px;box-shadow:0 0 0 2px #fff9e6,inset 0 0 0 1px #fff;pointer-events:none}
+.explaining .lane .stackcat.wanted>svg{filter:drop-shadow(0 0 1px #fff)}
+.explaining .showsTarget .inFront:first-child:before{border-color:#af4b33;background:#ffc395}
+.explaining .lane .stackcat.inFront:after{content:"";position:absolute;top:25%;left:4px;height:50%;width:4px;background:#b93522;border-radius:4px}
+.explaining .lane .stackcat .chain{z-index:7}
+.explaining .lane.dimmed:not(.directOK){opacity:.52}
+#panel.explaining .lane.tryLane,#panel.explaining .lane.chosen{background:#ffe9a9;box-shadow:0 0 0 2px #bc7325,inset 0 0 0 1px #f7ad39;border-color:#ffe58c}
+#panel.explaining .lane.tryLane{cursor:pointer}
+#panel.explaining .lane.tryLane:nth-child(6){box-shadow:0 0 0 2px #6d459b,inset 0 0 0 1px #967cc8;background:#eadfff;border-color:#f9f0ff}
+#panel.explaining .lane.tryLane.chosen{outline:3px solid #7443b5;outline-offset:1px}
+#panel.explaining .lane.tryLane:after,#panel.explaining .lane.chosen:after,#panel.explaining .lane.showsTarget:after{font-size:15px;color:#40223d}
+#panel.explaining .lane.directOK{background:#d2fbd7;box-shadow:0 0 0 2px #04815a;border-color:#a4eccb;opacity:1}
+#panel.explaining .lane.directOK:before{background:#05815c}
+#panel.explaining .lane.directOK .stackcat:first-child:not(.duo):before{background:#a7edbf;border-color:#187464}
+.explaining .lane .stackcat:first-child>svg .tail{animation:none}
+#panel.explaining #studyFoot{height:205px;display:flex;flex-direction:column;justify-content:flex-start;padding:8px 13px 0;background:#fff9e6;border-top:2px solid #c59878}
+#studyFoot .note{height:92px;background:#f0e6fb;border-radius:14px;padding:7px 14px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+#studyFoot .note b{color:#573880;font-size:17px;line-height:1.3;display:flex;align-items:center;gap:9px;font-weight:900}
+#studyFoot .note p{font-size:16px;line-height:1.4;font-weight:650;margin:3px 0 0;color:#4d3e51;text-align:left}
+#studyFoot .note.cause{background:#ffead1}
+#studyFoot .note.cause b{color:#963625}
+#studyFoot .note.win{background:#ddf4db}
+#studyFoot .note.win b{color:#065a41}
+#studyFoot .counter{display:inline-block;padding:3px 8px;border-radius:11px;font:800 13px Arial;background:#71489a;color:white}
+#studyFoot .choiceBar{margin-top:9px;height:51px;display:flex;justify-content:space-between;align-items:stretch;gap:8px}
+#studyFoot .choiceBar button{display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:900;flex:1;gap:4px;border:2.5px solid var(--ink);border-radius:15px;color:var(--ink);background:#fffdf5;box-shadow:0 4px var(--ink);white-space:nowrap}
+#studyFoot .choiceBar button.grow{flex:1.6}
+#studyFoot .choiceBar button.mint{background:#9be6bc;flex:1.28}
+#studyFoot .choiceBar button.gold{background:var(--sun)}
+#studyFoot .choiceBar button.lavender{background:#d9c2ff}
+#studyFoot .choiceBar button small{font-size:14px;line-height:1;padding:4px 5px;font-weight:850;letter-spacing:0;color:#14583b;background:#efffd6;border-radius:6px}
+#studyFoot .minorBar{height:42px;display:flex;align-items:center;justify-content:space-evenly;font-size:15px;gap:8px;margin-top:3px;color:#735d62}
+#studyFoot .minorBar button{height:100%;padding:0 12px;color:#5c3b72;min-width:62px;font-size:15px;font-weight:800}
+#studyFoot .minorBar button.failed{color:#b34426}
+#studyFoot .minorBar button.ok{color:#10694f}
+#studyFoot .choiceBar button:active,#studyHead button:active{transform:translateY(2px);box-shadow:0 2px var(--ink)}
+#studyFoot button:focus-visible,#studyHead button:focus-visible,.explaining .lane:focus-visible{outline:3px solid #157e81;outline-offset:-5px}
+#panel.reviewBusy #studyFoot,#panel.reviewBusy #studyHead,#panel.reviewBusy #queues{pointer-events:none}
+@media(prefers-reduced-motion:no-preference){
+ .explaining .window.justRode,.explaining .seat.justSat{animation:touchDown .37s ease-out}
+ @keyframes touchDown{0%{transform:scale(.9)}65%{transform:scale(1.06)}100%{transform:scale(1)}}
+}
+
+#panel.explaining .lane.tryLane.directOK{background:#d5f7df;border-color:#85d9a3;box-shadow:0 0 0 2px #118865}
+#panel.explaining .directOK .stackcat.duo:first-child:before{background:#edddff}
+#panel.explaining .directOK .stackcat.duo:first-child:after{position:absolute;inset:0 2px;border:2.5px solid #008564;border-radius:11px;content:""}
+#panel.explaining .chosen .stackcat:first-child:after{content:"";position:absolute;inset:0 2px;border-radius:12px;box-shadow:0 0 0 2px #b36621}
+#studyFoot .note p{font-size:16px}
+#studyFoot .minorBar span{font-size:14.5px;}
+
 </style>
 </head>
 <body>
 <div id="sky" aria-hidden="true"></div>
 <div id="shell">
   <aside id="poster">
-    <div class="city"><span class="light"></span> 喵 城 地 铁 <i></i> 双 关 线 <b>2.1</b></div>
+    <div class="city"><span class="light"></span> 喵 城 地 铁 <i></i> 双 关 线 <b>2.1.1</b></div>
     <h1><span>猫猫</span><br>末班车</h1>
     <div id="mascot" aria-hidden="true"></div>
     <div class="tagline" id="tagline">两张候车椅，接 54 只猫回家</div>
@@ -410,6 +511,7 @@ footer button .uses{padding:2px 5px;font-size:14px}
     <button class="daily" id="daily">今日排班</button>
   </aside>
   <main id="panel">
+    <div id="studyHead"></div>
     <header>
       <button id="mode" aria-label="线路选择与设置"></button>
       <nav id="stops" aria-label="选择关卡"></nav>
@@ -426,6 +528,7 @@ footer button .uses{padding:2px 5px;font-size:14px}
     </div>
     <div id="progress"></div>
     <div id="queues"></div>
+    <section id="studyFoot" aria-label="站台讲解"></section>
     <footer>
       <button id="undo">撤回</button>
       <button id="restart">重开</button>
@@ -582,6 +685,59 @@ const Trip=(()=>{
  return {linked,color,first,done,key,seats,matches,canStart,blocked,count,step,moves,solver,rescue,turning,board}
 })()
 if(typeof module!=='undefined'&&module.exports)module.exports=Trip
+
+
+;
+'use strict'
+// Translate the real move log into immutable, player-controlled snapshots. No playtest or score writes.
+const PlatformCoach=(()=>{
+ function trace(T,before,k){
+   const events=[],after=T.step(before,k,events)
+   if(!after)return null
+   const frames=[before]
+   for(const e of events){
+     const prev=frames[frames.length-1],z={...prev,q:prev.q.slice()}
+     if(e.to==='depart'){z.i=e.i;z.n=0}
+     else{
+       if(e.from==='wait')z.h=z.h.slice(0,e.index)+z.h.slice(e.index+1)
+       else z.q[e.from]=z.q[e.from].slice(1)
+       if(e.to==='car')z.n++
+       else z.h+=e.c
+     }
+     frames.push(z)
+   }
+   return {before,k,events,frames,after,pair:T.linked(before.q[k])}
+ }
+ function explain(T,state){
+   if(!T.blocked(state))return null
+   const wanted=state.line[state.i],need=3-state.n
+   let lane=-1,depth=Infinity
+   state.q.forEach((q,i)=>{
+     const pos=q.toUpperCase().indexOf(wanted)
+     if(pos>0&&pos<depth){lane=i;depth=pos}
+   })
+   if(lane<0)return {wanted,need,lane:-1,depth:-1,front:''}
+   return {wanted,need,lane,depth,front:T.color(state.q[lane])}
+ }
+ function example(T,bank){
+   const initial=T.first(bank[0][1])
+   const before=[...'24434'].reduce((s,n)=>T.step(s,Number(n)-1),initial)
+   const safe=trace(T,before,0),direct=trace(T,safe.after,0),pair=trace(T,before,5)
+   return {before,safe,direct,pair,other:trace(T,safe.after,5)}
+ }
+ function last(T,trail,after){
+   const before=trail[trail.length-1]
+   if(!before)return null
+   const k=before.q.findIndex((q,i)=>q!==after.q[i])
+   if(k<0)return null
+   const log=trace(T,before,k)
+   if(!log||T.key(log.after)!==T.key(after))return null
+   return log
+ }
+ return {trace,explain,last,example}
+})()
+if(typeof module!=='undefined'&&module.exports)module.exports=PlatformCoach
+
 
 
 ;
@@ -1020,7 +1176,7 @@ async function fly(from,to,c,ms){
  node.remove()
 }
 function boardTime(e){return e.to==='depart'?(e.next?176:92):e.from==='wait'?72:108}
-async function playMoves(events,k,before){
+async function playMoves(events,k,before,slow=false){
  const lane=$('queues').children[k]
  let bench=before.h,chainMax=0
  for(const e of events){
@@ -1037,7 +1193,11 @@ async function playMoves(events,k,before){
   if(src)src.style.visibility='hidden'
   if(e.to==='wait')combo=0
   else{combo++;chainMax=Math.max(combo,chainMax)}
-  fx(e.to);await fly(src,dst,e.c,boardTime(e))
+  if(slow&&e.from!=='wait'){
+    const origin=T.linked(before.q[k])?'联票第 '+(e.index+1)+' 只':'第 '+(k+1)+' 列'
+    message(origin+' · '+catName(e.c)+(e.to==='car'?'上车':'去候车'),e.to==='wait'?(e.spot+1===before.cap?'这是最后一把空椅。':'异色猫先坐候车椅。'):'看一下队首还有没有同色猫。')
+  }
+  fx(e.to);await fly(src,dst,e.c,slow?290:boardTime(e))
   if(e.to==='car'){if(dst){dst.innerHTML=cat(e.c,5);sparkle(dst)}}
   else bench+=e.c
   if(e.from==='wait')bench=bench.slice(0,e.index)+bench.slice(e.index+1)
@@ -1048,8 +1208,9 @@ async function playMoves(events,k,before){
 
 
 
+
 ;
-const liveGame='https://g2314687990-ship-it.github.io/meow-last-train/v2/?v=21'
+const liveGame='https://g2314687990-ship-it.github.io/meow-last-train/v2/?v=211'
 function targetFor(k,day,b,now=false){
  const ticket={k,day,type:'n',score:0}
  if(now&&T.done(state)){ticket.type=gold()?'g':'w';ticket.score=Ledger.taps}
@@ -1109,7 +1270,7 @@ async function cardArt(t){
   c.fillStyle=col;c.beginPath();for(let i=0;i<8;i++){let a=i*Math.PI/4,b=i%2?r*.24:r;c.lineTo(x+Math.cos(a)*b,y+Math.sin(a)*b)}c.closePath();c.fill()
  }
  for(let j=1;j<62;j++)star((j*319+29)%952,(j*173+119)%1087,j%3*4+4,'#fff6d1')
- rounded(c,72,58,400,65,34,navy,butter,3);txt('喵城地铁   /   好友挑战   2.1',272,101,28,butter,'center')
+ rounded(c,72,58,400,65,34,navy,butter,3);txt('喵城地铁   /   好友挑战   2.1.1',272,101,28,butter,'center')
  c.save();c.translate(76,281);c.rotate(-.055)
  txt('猫猫末班车',0,9,106,navy,'left',20);txt('猫猫末班车',0,0,106,'#ffd960','left',13);c.restore()
  await pic(conductor(),628,42,289,286)
@@ -1168,12 +1329,13 @@ async function shareAction(action){
  }
  if(action==='save'&&cardImage){
   const down=document.createElement('a')
-  down.download='猫猫末班车2.1-好友挑战卡.png';down.href=cardImage
+  down.download='猫猫末班车2.1.1-好友挑战卡.png';down.href=cardImage
   document.body.appendChild(down);down.click();down.remove()
   const tip=$('sheet').querySelector('.sharetip')
   if(tip)tip.textContent='如未自动下载，请长按上方图片保存'
  }
 }
+
 
 
 
@@ -1209,17 +1371,17 @@ function updateTools(){
 function info(){
  const c=state.line[state.i],free=state.cap-state.h.length
  if(T.done(state))return message('末班车发车了','全员上车，顺利到站。')
- if(T.blocked(state))return message('候车椅已满','队首没有能上车的猫了。')
+ if(T.blocked(state))return message('还缺 '+(3-state.n)+' 只'+catName(c),'候车椅已满，队首没有'+catName(c)+'。')
  if(!trail.length&&pointed())return message('好友挑战 · 第 '+(level+1)+' 关',challenge.type==='n'?'接小猫一起回家吧！':'好友'+caption(challenge))
- if(!trail.length&&!level)return message('点一列，送橘猫上车','紫框里的两只猫会依次出发。')
- if(!trail.length)return message('54 只猫，只有两把椅子','先看下两班车，再决定点哪列。')
- if(free===0)return message('满座也能上'+lines[c].name+'号','点队首的'+catName(c)+'，不占候车椅。')
+ if(!trail.length&&!level)return message('先送最上面的橘猫上车','点一列，紫框里的两只依次走。')
+ if(!trail.length)return message('每列只有最上面的猫能先走','椅满时，只能让同色猫上车。')
+ if(free===0)return message('椅子满了，还能走！','点绿箭头下的'+catName(c)+'直接上车。')
+ if(free===1&&level)return message('只剩 1 把椅子',state.q.some(q=>T.linked(q))?'点联票前，看看第二只要去哪。':'椅子坐满后，队首得有'+catName(c)+'。')
  if(!level)return message(lines[c].name+'号还差 '+(3-state.n)+' 只',state.i===0?'橘车开走，蓝猫会自动上车。':state.i===1?'蓝猫直接上车，绿猫可以先等。':'最后一班，送绿猫回家吧！')
- if(free===1)return message('还剩 1 张候车椅','先看队首下面是哪只猫。')
  message(lines[c].name+'号还差 '+(3-state.n)+' 只',helped?'救援座位保留到本局结束。':'留意下一班车的颜色。')
 }
 function stages(){
- $('mode').innerHTML=(dayKey?dayLabel(dayKey):'猫猫末班车')+'<em></em><small><span>'+(dayKey?'每日':'2.1')+'</span> · '+names[level]+'</small>'
+ $('mode').innerHTML=(dayKey?dayLabel(dayKey):'猫猫末班车')+'<em></em><small><span>'+(dayKey?'每日':'2.1.1')+'</span> · '+names[level]+'</small>'
  $('stops').innerHTML=names.map((n,k)=>{
    const r=myBook(k)
    return '<button class="stop '+(k===level?'active':r.solo?'gold':r.wins?'passed':'')+'" aria-label="第'+(k+1)+'关 '+n+(r.solo?' 金票':r.wins?' 已通过':'')+'" '+(k===level?'aria-current="step"':'')+' data-to="'+k+'"><span>'+(k===level||!r.wins?k+1:r.solo?'★':'✓')+'</span><b>'+(k?'极难':'试乘')+'</b></button>'
@@ -1249,34 +1411,35 @@ function timetable(){
  const list=[...state.line].map((c,i)=>'<li class="'+(i<state.i?'past':i===state.i?'present':'')+'"><small>'+(i<state.i?'✓':String(i+1).padStart(2,'0'))+'</small>'+symbol(c,23)+'<span>'+lines[c].name+'</span></li>').join('')
  modal('table','发车顺序','<p>第 '+(state.i+1)+' 班 · '+lines[state.line[state.i]].name+'号还差 '+(3-state.n)+' 只</p><ol class="schedule">'+list+'</ol><p class="micro">从左到右，每班坐满三只就出发。</p>',[['继续送猫','exit','major']])
 }
-function renderBench(h){
- const size=state.cap
+function renderBench(h,size=state.cap){
  $('waiting').className=size>=5?'big':size>=3?'wider':''
  $('seats').className=(size>5?'rows ':'')+(size-h.length===1?'last':'')
  $('seats').style.setProperty('--cols',size>5?Math.ceil(size/2):size)
  $('seats').innerHTML=Array.from({length:size},(_,i)=>'<div id="seat'+i+'" class="seat '+(i>=2?'extra':'')+(h[i]?' filled':'')+'" aria-label="'+(h[i]?catName(h[i]):'空位')+'">'+(h[i]?cat(h[i],i):'<i>＋</i>')+'</div>').join('')
  $('seatLabel').className=size>2?'extra':''
- $('seatLabel').textContent=size>2?'已加 '+(size-2)+' 席 · '+h.length+'/'+size:'候车区 · '+h.length+'/'+size
+ $('seatLabel').textContent=h.length===size?'候车已满 · '+size+'/'+size:size>2?'已加 '+(size-2)+' 席 · '+h.length+'/'+size:'候车区 · '+h.length+'/'+size
 }
-function queues(){
- const h=Math.min(112,Math.floor(271/Math.max(...original.q.map(q=>q.length))))
- $('queues').style.setProperty('--height',level?'calc(30px + var(--more) / 9)':'min(116px,calc('+h+'px + var(--more) / 3))')
- $('queues').innerHTML=state.q.map((q,k)=>{
-  const lock=q&&!T.canStart(state,k),direct=state.h.length===state.cap&&T.matches(state,k)
-  const split=!lock&&T.linked(q)&&T.step(state,k).q[k].length===q.length-1
+function queues(view=state,study=false){
+ const h=study?26:Math.min(112,Math.floor(271/Math.max(...original.q.map(q=>q.length))))
+ $('queues').style.setProperty('--height',study?'calc(26px + var(--more) / 9)':level?'calc(30px + var(--more) / 9)':'min(116px,calc('+h+'px + var(--more) / 3))')
+ $('queues').innerHTML=view.q.map((q,k)=>{
+  const lock=q&&!T.canStart(view,k),direct=view.h.length===view.cap&&T.matches(view,k)
+  const split=!study&&!lock&&T.linked(q)&&T.step(state,k).q[k].length===q.length-1
   const desc=q?'，从前往后 '+[...q].map(c=>(T.linked(c)?'联票开始 ':'')+catName(c)).join('，'):'，已清空'
-  const classes=[!q?'empty':lock?'lock':'',direct?'express':'',split?'split':'',highlight===k?'recommend':''].filter(Boolean).join(' ')
-  const suffix=(lock?'，暂不可走':direct?'，可直接上车':'')+(split?'，第二只留在队首':'')+(highlight===k?'，推荐':'')
+  const classes=[!q?'empty':lock?'lock':'',direct?'express':'',split?'split':'',!study&&highlight===k?'recommend':''].filter(Boolean).join(' ')
+  const suffix=(lock?'，暂不可走':direct?'，可直接上车':'')+(split?'，第二只留在队首':'')+(!study&&highlight===k?'，推荐':'')
   return '<button class="lane '+classes+'" aria-label="第'+(k+1)+'列'+desc+suffix+'" data-lane="'+(k+1)+'" '+(q?'':'disabled')+'>'+[...q].map((c,j)=>'<span class="stackcat '+(T.linked(c)?'duo':'')+'">'+cat(c.toUpperCase(),j+k)+(T.linked(c)?chain:'')+'</span>').join('')+'</button>'
  }).join('')
 }
 function draw(all=false){
  if(all)stages()
+ panel.classList.toggle('fullPlayable',state.h.length===state.cap&&!T.blocked(state)&&!T.done(state))
  route();queues();renderBench(state.h);info();progress();updateTools()
  const c=state.line[state.i]
  $('car').innerHTML=c?cabin(c,state.n):''
 }
 function hide(){
+ resetStudy()
  popup='';lockPanel(false);$('overlay').hidden=true;$('sheet').innerHTML=''
  if(lastFocus?.isConnected&&lastFocus!==document.body)lastFocus.focus({preventScroll:true})
  lastFocus=null
@@ -1286,6 +1449,7 @@ function lockPanel(value){
  $('poster').inert=value
 }
 function modal(kind,title,body,options){
+ resetStudy()
  clearTimeout(nextMsg)
  if(!popup)lastFocus=document.activeElement
  popup=kind;pendingTap=-1;lockPanel(true)
@@ -1326,7 +1490,7 @@ function hint(){
   const can=undoCanSave()
   const choices=can?[['撤回一步 · 剩 1 次','undo','major'],['继续本局','exit']]:[['继续本局','exit','major'],['免费重开本关','again']]
   const detail=can?'撤回一步后还能通关。':!canUndo()?'当前没有可用撤回。':'只撤回一步仍然走不通。'
-  modal('assist','这条路走不通了','<p>'+detail+'<br>这次没有扣除提示次数。</p>',choices)
+  modal('assist','再往后会堵车','<p>现在还能走，但按目前的座位数，已经无法全部上车。<br>'+detail+'<br>这次没有扣除提示次数。</p>',choices)
   return
  }
  tips++;highlight=path[0];queues();progress();updateTools()
@@ -1350,7 +1514,7 @@ function clearScreen(){
  const status='<button data-action="privacy" class="cloudStatus" data-sync>'+Ledger.status()+'</button>'
  if(!level){
   const intro='<div class="arrivals">'+cat('O',1)+cat('B',3)+cat('G',5)+'</div><p class="warmResult">9 只猫全部到站 · '+Ledger.taps+' 步'+(gold()?' · ★ 金票':'')+'</p>'+
-   '<div class="transfer"><b>下一站 · 终极换乘</b><div><span><em>54</em>只猫</span><span><em>18</em>班车</span><span><em>2</em>把椅子</span></div></div><p class="micro">'+(b||'同色猫也要挑顺序，注意紫框里的第二只。')+'</p>'
+   '<div class="transfer"><b>下一站 · 终极换乘</b><div><span><em>54</em>只猫</span><span><em>18</em>班车</span><span><em>2</em>把椅子</span></div></div><p class="micro">'+(b||'椅满仍可上车。只有队首也没同色猫时才会堵住。')+'</p>'
   modal('clear','第一关通过！',intro,[['挑战第二关 · 极难','next','major'],['再练一次','again','half'],['好友挑战','card','half']])
  }else{
   const title=medalCount()===2?'两张金票集齐！':myBook(0).wins?'两关全通！':'终极换乘成功！'
@@ -1362,19 +1526,8 @@ function clearScreen(){
  $('sheet').insertAdjacentHTML('beforeend',status);Ledger.display()
 }
 function blockScreen(){
- const turn=T.turning(trail,state,solve),r=myBook(),c=state.line[state.i]
  offer=level>0&&!helped?T.rescue(state,solve):null
- const title=state.i===state.line.length-1?'只差最后一班车！':'站台堵住了'
- const tip=turn?'第 '+originalSteps[turn.n-1]+' 步，第 '+turn.col+' 列走早了。':'试试给下一班车留个空位。'
- const body='<div class="medal">'+cat('B')+'</div><p>已上车 <b>'+T.count(state)+' / '+(state.line.length*3)+'</b> 只 · '+Ledger.taps+' 步<br>椅子坐满，队首都没有'+catName(c)+'。<br>'+tip+'</p>'+
-  '<p class="scoreNote">'+(Ledger.improved?'刷新纪录！':'个人最佳')+' 已送上车 '+r.top+' 只</p>'+
-  (offer?'<p class="ticketTip"><b>保留进度 · 原地加 '+offer.add+' 席</b><br>再送一步引导，座位保留到本局结束。</p>':'')
- const opts=[]
- if(offer)opts.push(['免费复活 · 不退步','revive','rescue major'])
- if(canUndo()&&undoCanSave())opts.push(['撤回一步 · 剩 1 次','undo',offer?'':'major'])
- opts.push(['重试第二关','again',opts.length?'':'major'],['发起好友挑战','card','linkAction'])
- modal('blocked',title,body,opts)
- $('sheet').insertAdjacentHTML('beforeend','<button data-action="privacy" class="cloudStatus" data-sync></button>');Ledger.display()
+ showBlock()
 }
 function result(){
  if(T.done(state)){stages();clearScreen();sparkleWin();fx('win')}
@@ -1394,12 +1547,12 @@ async function move(k){
  state=after
  try{
    Ledger.step(state,dayKey,level,gold())
-   await playMoves(events,k,before)
+   await playMoves(events,k,before,T.blocked(state))
  }finally{
    panel.querySelectorAll('.flycat').forEach(x=>x.remove())
    working=false;panel.classList.remove('busy');draw();result()
    if(!popup&&T.linked(before.q[k])&&state.q[k].length===before.q[k].length-1){
-     message(catName(before.q[k][0])+'先走了',catName(state.q[k][0])+'留队首，'+catName(state.line[state.i])+'可上车。')
+     message('联票只走了前面这只',catName(state.q[k][0])+'先等，绿箭头下的'+catName(state.line[state.i])+'能走。')
      nextMsg=setTimeout(info,2100)
    }
    const next=pendingTap;pendingTap=-1
@@ -1410,13 +1563,341 @@ async function move(k){
 
 
 
+
+
+;
+// The station and the real lanes stay visible during a jam. Replay and the lesson only paint copies of the state.
+let study=null
+const S=PlatformCoach
+const studyButton=(label,action,style='')=>'<button type="button" data-study="'+action+'" class="'+style+'">'+label+'</button>'
+const playMark=drawIcon('M8 5l11 7-11 7z')
+const studyTitle=(title,sub,action,text)=>'<div class="eventTitle"><strong>'+title+'</strong><small>'+sub+'</small></div>'+studyButton(text,action,'outline')
+function resetStudy(){
+ if(!study&&!panel.classList.contains('explaining'))return
+ study=null
+ panel.classList.remove('explaining','jam','lesson','rewind','safeMove')
+ $('studyHead').innerHTML='';$('studyFoot').innerHTML=''
+ $('queues').className=''
+ $('message').className=''
+ $('seats').classList.remove('noSpace')
+ $('row').className=''
+ $('progress').className=''
+ $('poster').inert=false
+}
+function prepareStudy(mode,head){
+ clearTimeout(nextMsg);pendingTap=-1;burstId++;$('scoreFx').innerHTML=''
+ $('overlay').hidden=true;$('sheet').innerHTML=''
+ lockPanel(false);$('poster').inert=true
+ popup=mode
+ panel.classList.add('explaining','extreme')
+ panel.classList.remove('jam','lesson','rewind','safeMove','fullPlayable')
+ panel.classList.add(mode==='blocked'?'jam':mode==='lesson'?'lesson':'rewind')
+ $('studyHead').innerHTML=head
+}
+function focusStudy(){
+ const el=$('studyFoot').querySelector('[data-enter]')||$('studyHead').querySelector('button')
+ if(el)el.focus({preventScroll:true})
+}
+function drawStudy(view,options={}){
+ const {bad=null,choices=[],selected=-1,move=null,full=false}=options
+ const col=view.line[view.i]
+ $('car').innerHTML=cabin(col,view.n)
+ for(let j=view.n;j<3;j++)$('car'+j).classList.add('missingCat')
+ renderBench(view.h,view.cap)
+ const filled=view.h.length===view.cap
+ $('seats').classList.toggle('noSpace',filled)
+ $('seatLabel').textContent=filled?'候车已满 · '+view.h.length+'/'+view.cap:'还剩 '+(view.cap-view.h.length)+' 把空椅'
+ $('row').className=bad?'jamRow':full?'safeRow':''
+ $('message').className=''
+ panel.classList.toggle('safeMove',full)
+ queues(view,true)
+ const lanes=[...$('queues').children]
+ lanes.forEach((lane,k)=>{
+   lane.classList.remove('recommend','lock','express','split')
+   const q=view.q[k]
+   lane.disabled=!choices.includes(k)
+   if(!q)return
+   if(bad){
+     lane.classList.add('sealed')
+     if(k===bad.lane){
+       lane.classList.add('showsTarget')
+       for(let j=0;j<bad.depth;j++)lane.children[j].classList.add('inFront')
+       lane.children[bad.depth]?.classList.add('wanted')
+     }
+   }else if(choices.includes(k))lane.classList.add('tryLane')
+   else if(choices.length)lane.classList.add('dimmed')
+   if(selected===k)lane.classList.add('chosen')
+   if(full&&choices.includes(k)&&T.matches(view,k))lane.classList.add('directOK')
+ })
+ if(move){
+   if(move.to==='wait')$('seat'+move.spot)?.classList.add('justSat')
+   if(move.to==='car')$('car'+move.spot)?.classList.add('justRode')
+ }
+}
+function studyNote(title,line,kind=''){
+ return '<div class="note '+kind+'" role="status" aria-live="polite"><b>'+title+'</b><p>'+line+'</p></div>'
+}
+function studyBase(note,actions,extra=''){
+ $('studyFoot').innerHTML=note+'<div class="choiceBar">'+actions+'</div><div class="minorBar">'+extra+'</div>'
+ Ledger.display()
+}
+function studyBand(content,style=''){
+ $('progress').className='storyBand '+style
+ $('progress').innerHTML=content
+}
+function jamLabels(z,why){
+ const name=catName(why.wanted)
+ message('车上还缺 '+why.need+' 只'+name,'椅子已满，队首又没有'+name+'。')
+ if(why.lane<0){studyBand('椅子坐满，只能让队首同色猫上车。','stuck');return}
+ const obstacle=catName(why.front)
+ const where='第 '+(why.lane+1)+' 列的'+name
+ const whyText=why.depth===1?where+'被'+obstacle+'挡住了':where+'前面还有 '+why.depth+' 只猫'
+ studyBand('<i class="focusRing"></i>'+whyText,'stuck')
+}
+function lastAction(log,after){
+ if(!log)return '候车椅已经满了。'
+ const {before,pair,events}=log
+ const queueEvents=events.filter(e=>typeof e.from==='number')
+ const a=queueEvents[0],b=queueEvents[1]
+ const wanted=catName(after.line[after.i])
+ const newTrain=before.i!==after.i
+ if(!a)return '现在轮到'+wanted+'上车了。'
+ if(b?.to==='wait'){
+   if(newTrain)return '换车后，联票里的'+catName(b.c)+'坐了最后一把椅子。'
+   if(a.to==='car')return catName(a.c)+'上车，联票里的'+catName(b.c)+'坐了最后一把椅子。'
+   return '联票里的'+catName(a.c)+'和'+catName(b.c)+'把空椅子坐满了。'
+ }
+ if(newTrain)return '上一班车开走了，新来的车只接'+wanted+'。'
+ if(a.to==='wait'&&b?.to==='car')return catName(a.c)+'坐了最后一把椅子，'+catName(b.c)+'跟着上了车。'
+ if(a.to==='wait')return catName(a.c)+'坐了最后一把空椅子。'
+ if(b)return '联票里的两只'+catName(a.c)+'都上车了，车还没满。'
+ if(pair)return catName(a.c)+'上车后，联票里的'+catName(before.q[log.k][1])+'留在队首。'
+ return '刚才那只'+catName(a.c)+'上车了，车里还有空位。'
+}
+function jamDetail(why){
+ if(why.lane<0)return '每列都只能从最上面开始走。'
+ const front=catName(why.front),name=catName(why.wanted)
+ return front+'没地方等，后面的'+name+'也就出不来。'
+}
+function showBlock(){
+ const log=S.last(T,trail,state),why=S.explain(T,state)
+ const r=myBook()
+ study={kind:'result',log,why}
+ const count='已上车 '+T.count(state)+' / '+state.line.length*3+' 只'
+ const sub='第 '+Ledger.taps+' 步 · '+count
+ prepareStudy('blocked',studyTitle('堵车了',sub,'watch',playMark+' 回放上一步'))
+ drawStudy(state,{bad:why,move:log?.events[log.events.length-1]})
+ jamLabels(state,why)
+ const lead=log?'刚才点了第 '+(log.k+1)+' 列'+(log.pair?'的联票':''):'这一步发生了什么'
+ const note=studyNote(lead,lastAction(log,state)+'<br>'+jamDetail(why),'cause')
+ const can=canUndo()&&undoCanSave()
+ const actions=(can?studyButton('撤回一步','fix','plain'):'')+
+  (offer?studyButton('免费复活 <small>+'+offer.add+' 席</small>','rescue','mint'):'')+
+  studyButton('重试本关','retry','gold')
+ const extra='<span>'+(Ledger.improved?'新纪录':'最佳')+' '+r.top+' 只</span>'+studyButton('好友挑战','share')+'<button data-study="sync" data-sync></button>'
+ studyBase(note,actions,extra)
+ focusStudy()
+}
+function frameAction(e){
+ if(e.to==='depart')return '下一班进站'
+ if(e.from==='wait')return '候车的'+catName(e.c)+'上车'
+ return catName(e.c)+(e.to==='wait'?'去候车':'上车')
+}
+function frameCaption(log,index){
+ const e=log.events[index-1],z=log.frames[index],next=log.events[index]
+ const wanted=catName(z.line[z.i])
+ if(!e)return log.pair?'点的是紫框联票，两只猫从上到下依次走。':'这次点了第 '+(log.k+1)+' 列，最上面的猫先走。'
+ if(e.to==='depart')return '现在轮到'+wanted+'上车。'+(next?.from==='wait'?'候车区有同色猫，会自动上车。':'')
+ if(e.to==='wait')return catName(e.c)+'和列车颜色不同，'+(z.h.length===z.cap?'坐了最后一把椅子。':'先到旁边候车。')
+ if(e.from==='wait')return '候车区的'+catName(e.c)+'自动上车，腾出了一把椅子。'
+ if(next?.to==='depart')return '这只'+catName(e.c)+'上车后坐满了三只，列车准备发车。'
+ if(log.pair&&next?.index===1&&next?.from===log.k)return '第一只'+catName(e.c)+'直接上车。紫框里的第二只也要跟着走。'
+ if(log.pair&&e.index===0&&z.h.length===z.cap)return '椅子已满，'+catName(e.c)+'直接上车，第二只留在队首。'
+ return '同色直接上车，不占候车椅。车上还差 '+(3-z.n)+' 只'+wanted+'。'
+}
+function replay(index=0){
+ const log=study.log
+ if(!log)return showBlock()
+ const max=log.events.length
+ const frame=Math.max(0,Math.min(index,max))
+ const z=log.frames[frame],event=log.events[frame-1],next=log.events[frame],end=frame===max
+ const why=end?S.explain(T,z):null
+ study={kind:'film',log,frame}
+ prepareStudy('replay',studyTitle('上一步回放','第 '+(log.k+1)+' 列 · '+(log.pair?'双猫联票':'单只出发'),'result','返回结果'))
+ drawStudy(z,{bad:why,selected:next&&typeof next.from==='number'?log.k:-1,move:event})
+ if(why)jamLabels(z,why)
+ else{
+   const title=z.n===3?'这班车坐满了':(z.h.length===z.cap?'椅满 · ':'')+'还要 '+(3-z.n)+' 只'+catName(z.line[z.i])
+   const hint=next?.to==='depart'?'坐满三只，换下一班。':next?.from==='wait'?'同色猫可以离开候车区了。':next?.to==='wait'?'下一只不同色，要先坐椅子。':'同色猫可以直接上车。'
+   message(title,hint)
+   studyBand(frame===0?'点之前 · 这次选的是第 '+(log.k+1)+' 列':'接下来 · '+frameAction(next))
+ }
+ const kind=frame===0?'点之前':frameAction(event)
+ const desc=frameCaption(log,frame)
+ const count='<span class="counter">'+(frame+1)+' / '+(max+1)+'</span>'
+ const note=studyNote(count+kind,desc)
+ const back=frame?studyButton('上一步','back','plain'):studyButton('看结果','result','plain')
+ const fwd=end?studyButton('明白了，返回','result','gold'):studyButton(frameAction(next)+'  ›','forward','gold grow')
+ const turn=end&&T.turning(trail,state,solve)
+ const tip=turn?'下次试试在第 '+originalSteps[turn.n-1]+' 步换一列。':'回放不会消耗撤回或提示。'
+ studyBase(note,back+fwd,'<span>'+tip+'</span>')
+}
+
+// A real fork in station 2. The demo never calls move(), start(), or any Ledger mutation.
+function startDemo(fromEntry=false){
+ const ask=Ledger.notice()
+ const source=fromEntry?'link':popup==='welcome'?'welcome':'game'
+ hide()
+ study={kind:'demo',data:S.example(T,bank),source,ask,seen:{}}
+ lesson('choose')
+}
+function closeDemo(){
+ const {source,ask}=study
+ hide()
+ if(source==='link'&&location.hash==='#demo'){
+  try{history.replaceState(null,'',location.pathname+location.search)}catch{}
+ }
+ draw(true)
+ if(ask&&Ledger.notice())welcome()
+ else if(T.blocked(state))blockScreen()
+ else if(T.done(state))clearScreen()
+ else $('help').focus({preventScroll:true})
+}
+function lesson(stage){
+ const {data,source,seen}=study
+ const {before,pair,safe,direct}=data
+ study.stage=stage
+ const exit=source==='game'?'回到本局':'去玩游戏'
+ prepareStudy('lesson',studyTitle('为什么会堵车？','同一盘，试两种走法 · 不计成绩','leave',exit))
+ let note='',actions='',extra=''
+ if(stage==='choose'){
+   drawStudy(before,{choices:[0,5]})
+   message('蓝车还缺 2 只蓝猫','只剩 1 把椅子，你会先点哪列？')
+   studyBand('只有每列最上面的猫能先走。')
+   note=studyNote('第 1 列和第 6 列都有蓝猫','左边的蓝猫排在橘猫后面。<br>右边的蓝猫和白猫共用一张联票。')
+   actions=studyButton('第 1 列 · 挪橘猫','left','gold')+studyButton('第 6 列 · 点联票','right','lavender')
+   extra='<span>点亮起的列或下方按钮，看看会发生什么。</span>'
+ }else if(stage==='first'){
+   drawStudy(pair.frames[1],{choices:[5],move:pair.events[0]})
+   message('蓝猫先上车了','还差 1 只蓝猫，椅子还空着 1 把。')
+   studyBand('第 6 列 · 联票还没走完','linkedMark')
+   note=studyNote('白猫也要跟着走','它和蓝猫是联票，但它上不了蓝车。<br>平时它会自动跟上，这里停下来看一眼。')
+   actions=studyButton('看白猫去哪儿  ›','follow','lavender')
+   extra=studyButton('回到选择','choose')
+ }else if(stage==='bad'){
+   const why=S.explain(T,pair.after)
+   drawStudy(pair.after,{bad:why,move:pair.events[1]})
+   jamLabels(pair.after,why)
+   note=studyNote('这次堵住了','白猫坐了最后一把椅子。<br>橘猫没地方等，后面的蓝猫就出不来。','cause')
+   seen.bad=true
+   actions=studyButton('回到选择','choose','plain')+studyButton(seen.good?'再看第 1 列':'换第 1 列试试','altLeft','gold grow')
+   extra=seen.good?studyButton('明白了，'+exit,'leave'):'<span>同一盘，换一种顺序就能继续。</span>'
+ }else if(stage==='open'){
+   drawStudy(safe.after,{choices:[0,5],move:safe.events[0],full:true})
+   message('椅子满了，还能走！','第 1 列的蓝猫已经到了队首。')
+   studyBand('两只蓝猫都能直接上车，任选一只试试。','allowed')
+   note=studyNote('橘猫让出了第一位','橘猫坐了最后一把椅子。<br>蓝猫跟列车同色，直接上车就行。','win')
+   actions=studyButton('第 1 列 · 送蓝猫','ride','mint')+studyButton('第 6 列 · 送蓝猫','otherRide','mint')
+   extra=studyButton('回到选择','choose')
+ }else{
+   const right=stage==='goodRight',trip=right?data.other:direct
+   drawStudy(trip.after,{move:trip.events[0],full:true})
+   message('蓝猫直接上车了！',right?'白猫没座位，留在了队首。':'椅子仍是满的，蓝猫却上车了。')
+   studyBand('同样是满座，这次没堵住。','allowed')
+   note=studyNote('记住，只看队首','椅子满了，队首有同色猫就能上。<br>所有队首都不同色，才会堵车。','win')
+   seen.good=true
+   actions=studyButton('回到选择','choose','plain')+(seen.bad?studyButton('明白了，'+exit,'leave','mint grow'):studyButton('再试第 6 列联票','altRight','lavender grow'))
+   extra=seen.bad?studyButton('再看第 6 列','altRight'):'<span>换一列看看，为什么会堵住？</span>'
+ }
+ studyBase(note,actions,extra)
+}
+async function showTripEvent(log,idx,finish,compare=false){
+ if(working)return
+ const e=log.events[idx]
+ if(!e)return
+ working=true
+ panel.classList.add('reviewBusy')
+ try{
+   if(compare){
+     const lane=$('queues').children[log.k]
+     await motion(lane,[{transform:'none'},{transform:'translateY(-4px) scale(1.035)',offset:.4},{transform:'none'}],510)
+   }
+   if(e.to==='depart'){
+     await motion($('car'),[{transform:'translateX(0)'},{transform:'translateX(108%)'}],255,'ease-in')
+   }else{
+     const from=e.from==='wait'?$('seat'+e.index):$('queues').children[e.from]?.children[0]
+     const to=$((e.to==='wait'?'seat':'car')+e.spot)
+     if(from)from.style.visibility='hidden'
+     const msg=e.to==='wait'?catName(e.c)+'去候车':catName(e.c)+'直接上车'
+     message(msg,e.to==='wait'?'这只猫跟车不同色。':'跟车同色，不用坐椅子。')
+     await fly(from,to,e.c,420)
+   }
+ }finally{
+   panel.querySelectorAll('.flycat').forEach(el=>el.remove())
+   panel.classList.remove('reviewBusy')
+   working=false
+   if(refresh){refresh=false;entry()}
+   else finish()
+ }
+}
+function exampleAction(a){
+ if(working||study?.kind!=='demo')return
+ const {data,stage}=study
+ if(a==='leave')return closeDemo()
+ if(a==='choose')return lesson('choose')
+ if(a==='altLeft'||a==='altRight'){
+   // Show the identical starting position before the alternative is played.
+   lesson('choose')
+   const left=a==='altLeft'
+   const k=left?0:5
+   $('queues').children[k].classList.add('chosen')
+   message('回到同一个局面','这次先点第 '+(k+1)+' 列。')
+   studyBand('蓝车还缺 2 只蓝猫，候车区还剩 1 把椅子。')
+   return showTripEvent(left?data.safe:data.pair,0,()=>lesson(left?'open':'first'),true)
+ }
+ if(a==='left'&&stage==='choose')return showTripEvent(data.safe,0,()=>lesson('open'))
+ if(a==='ride'&&stage==='open')return showTripEvent(data.direct,0,()=>lesson('good'))
+ if(a==='otherRide'&&stage==='open')return showTripEvent(data.other,0,()=>lesson('goodRight'))
+ if(a==='right'&&stage==='choose')return showTripEvent(data.pair,0,()=>lesson('first'))
+ if(a==='follow'&&stage==='first')return showTripEvent(data.pair,1,()=>lesson('bad'))
+}
+function studyLane(k){
+ if(study?.kind!=='demo'||working)return
+ const {stage}=study
+ if(stage==='choose'&&(k===0||k===5))return exampleAction(k===0?'left':'right')
+ if(stage==='first'&&k===5)return exampleAction('follow')
+ if(stage==='open'&&(k===0||k===5))return exampleAction(k===0?'ride':'otherRide')
+}
+function studyClick(e){
+ const a=e.target.closest('button')?.dataset.study
+ if(!a||working||!study)return
+ if(popup==='lesson')return exampleAction(a)
+ if(popup==='blocked'){
+    if(a==='fix'&&canUndo()&&undoCanSave())return undo()
+    if(a==='rescue')return revive()
+    if(a==='retry')return restart()
+    if(a==='sync')return privacy()
+    if(a==='share')return shareCard()
+    if(a==='watch')return replay(0)
+ }
+ if(popup==='replay'){
+    if(a==='result')return showBlock()
+    if(a==='back')return replay(study.frame-1)
+    if(a==='forward')return showTripEvent(study.log,study.frame,()=>replay(study.frame+1))
+ }
+}
+$('studyHead').onclick=studyClick
+$('studyFoot').onclick=studyClick
+
+
+
 ;
 function rules(){
- modal('help','双猫联票','<div class="ribbonDemo"><span>'+cat('O')+cat('B')+'</span><b>›</b><small>紫框内从上到下依次走<br>第二只没位置就留在队首</small></div><p class="tip">① 点任意一列，同色上车，坐满三只发车。异色先坐候车椅，等同色车来自动上车。<br>② 联票第一只让列车发走时，第二只按下一班车的颜色判断。<br>③ <b>椅子坐满，同色仍可直接上车。</b>只有满座且队首都没有同色猫时才会堵住。</p><p class="ticketTip">每局撤回一次、提示一次、免费复活一次。复活原地加座，额外送一步引导。<br>不用帮助通关就能拿金票。</p>',[['明白了，发车','exit','major'],['第一关练习','teach']])
+ modal('help','双猫联票','<div class="ribbonDemo"><span>'+cat('O')+cat('B')+'</span><b>›</b><small>紫框内从上到下依次走<br>第二只没位置就留在队首</small></div><p class="tip">① 每列只能从最上面的猫开始走。同色上车，坐满三只发车。异色先候车，等同色车来自动上车。<br>② 联票第一只让列车发走时，第二只按下一班车的颜色判断。<br>③ <b>椅子坐满，同色仍可直接上车。</b>只有满座且队首都没有同色猫时才会堵住。</p><p class="ticketTip">每局撤回一次、提示一次、免费复活一次。复活原地加座，额外送一步引导。<br>不用帮助通关就能拿金票。</p>',[['试试为什么会堵车','demo','major'],['返回游戏','exit'],['第一关练习','teach','linkAction']])
 }
 function menu(){
  const cells=names.map((_,i)=>'<i class="'+(myBook(i).solo?'gold':myBook(i).wins?'won':'')+'">'+(myBook(i).solo?'★':myBook(i).wins?'✓':i+1)+'</i>').join('')
- modal('menu',dayKey?dayLabel(dayKey)+'排班':'猫猫末班车 2.1','<p>已收集 '+medalCount()+' / 2 张金票</p><div class="tokens">'+cells+'</div><p class="ticketTip">点顶部站号选关。固定排班和每日排班分别保存纪录。</p>',[['继续本局','exit','major'],['我的纪录','book'],[dayKey?'返回固定排班':'今日排班 · 换个难题','toggle'],['双猫联票玩法','rules'],['试玩统计 · '+Ledger.status(),'privacy','linkAction']])
+ modal('menu',dayKey?dayLabel(dayKey)+'排班':'猫猫末班车 2.1.1','<p>已收集 '+medalCount()+' / 2 张金票</p><div class="tokens">'+cells+'</div><p class="ticketTip">点顶部站号选关。固定排班和每日排班分别保存纪录。</p>',[['继续本局','exit','major'],['我的纪录','book'],[dayKey?'返回固定排班':'今日排班 · 换个难题','toggle'],['双猫联票玩法','rules'],['试玩统计 · '+Ledger.status(),'privacy','linkAction']])
 }
 function records(){
  const rows=names.map((n,k)=>{
@@ -1430,13 +1911,13 @@ function records(){
 function welcome(){
  const count=Ledger.oldCount(),friend=pointed()&&challenge.type!=='n'
  const label=level?'第 2 关 · 终极换乘':'第 1 关 · 首班试乘'
- const art='<div class="cover"><div class="lineNo">喵城地铁 · 2.1</div><div class="boss">'+conductor()+'</div><div class="coverName"><span>猫猫</span><br>末班车</div></div>'
+ const art='<div class="cover"><div class="lineNo">喵城地铁 · 2.1.1</div><div class="boss">'+conductor()+'</div><div class="coverName"><span>猫猫</span><br>末班车</div></div>'
  const content=art+'<p class="boardTitle">'+(Ledger.selftest?'测试局 · ':friend?'好友挑战 · ':'')+label+'</p>'+
-  '<p class="playGuide">'+(friend?'好友'+caption(challenge)+'<br>':'')+'点一列猫，同色上车，异色等车。<br>每班坐满 3 只就发车，紫框两只依次走。</p>'+
+  '<p class="playGuide">'+(friend?'好友'+caption(challenge)+'<br>':'')+'队首同色就上车，异色坐椅子。<br>椅子坐满，队首也没同色猫，才会堵车。</p>'+
   (count?'<p class="recover">找到本机 2.0 的 <b>'+count+' 局</b>战绩，可一起补传。</p>':'')+
   '<p class="disclose">选择同步后，站长可查看匿名试玩统计。<br>不读取微信昵称和头像，随时可以关闭。</p>'
  const opts=count?[['补传 '+count+' 局并开始同步','recover','major'],['仅同步新战绩','join']]:[['开始挑战 · 同步战绩','join','major']]
- opts.push(['仅在本机玩','local'],['了解同步内容','policy','linkAction'])
+ opts.push(['仅在本机玩','local'],['为什么会堵车？','demo','linkAction half'],['了解同步内容','policy','linkAction half'])
  modal('welcome','猫猫末班车',content,opts)
 }
 const noticeBody='同步会向站长的 ChatGPT Sites 后台发送随机编号、关卡、步数、上车数、通关、失败、重玩、复活和离开进度。仅展示近 30 天的汇总。不读取微信身份、手机号或通讯录。'
@@ -1492,6 +1973,7 @@ function toggle(){start(dayKey?0:today(),0)}
 $('sheet').onclick=async e=>{
  const a=e.target.closest('button')?.dataset.action
  if(!a||working)return
+ if(a==='demo')return startDemo()
  if(a==='welcome')return welcome()
  if(a==='policy')return policy()
  if(a==='recover')return choose(true,true)
@@ -1530,7 +2012,10 @@ $('sheet').onclick=async e=>{
 }
 $('queues').onclick=e=>{
  const el=e.target.closest('button[data-lane]')
- if(el){initAudio();move(Number(el.dataset.lane)-1)}
+ if(!el)return
+ const index=Number(el.dataset.lane)-1
+ if(study)return studyLane(index)
+ initAudio();move(index)
 }
 $('stops').onclick=e=>{
  const el=e.target.closest('button[data-to]')
@@ -1543,6 +2028,17 @@ bind('stats',records);bind('share',()=>shareCard());bind('mode',menu)
 bind('help',rules);bind('hint',hint);bind('undo',undo);bind('restart',()=>restart())
 $('sound').onclick=()=>{if(popup)return;quiet=!quiet;Ledger.save('quiet',quiet);initAudio();iconSound();fx('tick')}
 document.addEventListener('keydown',e=>{
+ if(study){
+  if(working)return
+  if(e.key==='Escape'){
+    if(popup==='lesson')closeDemo()
+    else if(popup==='replay')showBlock()
+  }
+  if(!e.repeat&&popup==='lesson'&&/^[1-6]$/.test(e.key))studyLane(Number(e.key)-1)
+  if(popup==='replay'&&e.key==='ArrowLeft'&&study.frame)replay(study.frame-1)
+  if(popup==='replay'&&e.key==='ArrowRight'&&study.frame<study.log.events.length)showTripEvent(study.log,study.frame,()=>replay(study.frame+1))
+  return
+ }
  if(popup){
   if(e.key==='Escape'){
     if(['assist','help','menu','book','privacy','table'].includes(popup))returnToGame()
@@ -1574,6 +2070,7 @@ function entry(){
  if(challenge)start(challenge.day,challenge.k)
  else if(location.hash==='#daily')start(today(),0)
  else start(0,/^#[2-5]$/.test(location.hash)?1:0)
+ if(location.hash==='#demo')return startDemo(true)
  if(Ledger.notice())welcome()
  else Ledger.display()
 }
@@ -1582,7 +2079,9 @@ window.addEventListener('hashchange',entry)
 
 
 
+
 </script>
 </body>
 </html>
+
 
