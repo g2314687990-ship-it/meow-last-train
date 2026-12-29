@@ -1,0 +1,747 @@
+<!doctype html>
+<html lang="zh-CN" data-trial="friends">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#5b57a2">
+<meta name="description" content="点一点队首的小猫，安排联票和候车座。五关末班车挑战，你能拿几张金票？">
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iODAiIGhlaWdodD0iNzIiIHZpZXdCb3g9IjAgMCA4MCA3MiIgYXJpYS1oaWRkZW49InRydWUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgPjxlbGxpcHNlIGN4PSI0MCIgY3k9IjY2IiByeD0iMzEiIHJ5PSI0LjYiIGZpbGw9IiM0ODIxNDAiIG9wYWNpdHk9Ii4xNSIvPjxwYXRoIGQ9Ik0xOSA1MFE5IDY2IDIwIDY2SDYwUTY5IDY1IDYxIDUxWiIgZmlsbD0iI2VkNzQyYyIgIHN0cm9rZT0iIzMzMjk0MCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2Utd2lkdGg9IjIuOCIvPjxwYXRoIGQ9Ik0xMSAyOCAxMiAxMVExMyA0IDE5IDdMMzEgMTRRNDAgMTIgNDkgMTRMNjEgN1E2NyA0IDY4IDExTDY5IDI4UTc3IDQyIDY5IDUyUTYyIDYxIDQwIDYxUTE4IDYxIDExIDUyUTMgNDIgMTEgMjhaIiBmaWxsPSIjZmZiMTUzIiAgc3Ryb2tlPSIjMzMyOTQwIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS13aWR0aD0iMy4xIi8+PHBhdGggZD0ibTE2IDIzIDEtMTEgOSA1em00OCAwLTEtMTEtOSA1eiIgZmlsbD0iI2ZmNzI2YSIvPjxwYXRoIGQ9Ik0xNCA0OVEyMyA1MCAzMiA0M1E0MCAzOCA0OCA0M1E1NyA1MCA2NiA0OVE2MSA1OSA0MCA1OVExOSA1OSAxNCA0OSIgZmlsbD0iI2ZmZjVkOSIvPjxnIGZpbGw9IiNlZDc0MmMiPjxwYXRoIGQ9Im0zMSAxNiAzIDggMi05bTIgMCAyIDkgMy05bTEgMCAyIDkgNC04Ii8+PHBhdGggZD0ibTkgMzYgOSAzLTkgMm02Mi01LTkgMyA5IDIiLz48L2c+PGcgZmlsbD0iI2ZmNzA2ZCIgb3BhY2l0eT0iLjY4Ij48ZWxsaXBzZSBjeD0iMjEiIGN5PSI0NiIgcng9IjUiIHJ5PSIyLjgiLz48ZWxsaXBzZSBjeD0iNTkiIGN5PSI0NiIgcng9IjUiIHJ5PSIyLjgiLz48L2c+PGcgZmlsbD0iIzMzMjk0MCI+PGVsbGlwc2UgY3g9IjI5IiBjeT0iNDAiIHJ4PSIzLjEiIHJ5PSI0LjEiLz48ZWxsaXBzZSBjeD0iNTEiIGN5PSI0MCIgcng9IjMuMSIgcnk9IjQuMSIvPjwvZz48ZyBmaWxsPSIjZmZmIj48Y2lyY2xlIGN4PSIyOC4yIiBjeT0iMzguNiIgcj0iLjk1Ii8+PGNpcmNsZSBjeD0iNTAuMiIgY3k9IjM4LjYiIHI9Ii45NSIvPjwvZz48cGF0aCBkPSJNMzYgNDVxMSA0IDQgMSAzIDMgNC0xbS00IDF2LTIiICBzdHJva2U9IiMzMzI5NDAiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIxLjciIGZpbGw9Im5vbmUiLz48cGF0aCBkPSJNMzcuNSA0Mi41aDVsLTIuNSAzeiIgZmlsbD0iIzMzMjk0MCIvPjxwYXRoIGQ9Ik02IDQzIDE2IDQ1TTggNDkgMTYgNDhNNzQgNDMgNjQgNDVNNzIgNDkgNjQgNDgiICBzdHJva2U9IiMzMzI5NDAiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIxLjYiLz48cGF0aCBkPSJNMTYgNjNRMTggNTUgMjUgNThRMzIgNTkgMzAgNjZIMThRMTUgNjYgMTYgNjNNNTAgNjZRNDggNTkgNTUgNThRNjIgNTUgNjQgNjNRNjUgNjYgNjIgNjZaIiBmaWxsPSIjZmZmM2NjIiAgc3Ryb2tlPSIjMzMyOTQwIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS13aWR0aD0iMi41Ii8+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMzEgMTgpIHNjYWxlKC43NSkiPjxzdmcgdmlld0JveD0iMCAwIDI0IDI0IiBhcmlhLWhpZGRlbj0idHJ1ZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB3aWR0aD0iMjQiIGhlaWdodD0iMjQiPjxnIGZpbGw9IiNmZjliNDciICBzdHJva2U9IiMzMzI5NDAiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIxLjgiPjxwYXRoIGQ9Ik0xMiAxIDE1LjMgOCAyMyA5IDE3LjUgMTQuNSAxOC44IDIyIDEyIDE4LjQgNS4yIDIyIDYuNSAxNC41IDEgOSA4LjcgOFoiLz48L2c+PC9zdmc+PC9nPjwvc3ZnPg==">
+<title>猫猫末班车 · 五关挑战</title>
+<style>*{box-sizing:border-box}
+:root{--ink:#332940;--paper:#fff7df;--sun:#ffd65c;--violet:#6a5793;--shadow:#31244d}
+body{margin:0;color:var(--ink);font:600 16px/1.4 "Microsoft YaHei","PingFang SC",sans-serif;background:#7263ad;user-select:none;touch-action:manipulation;overflow:hidden}
+button{font:inherit;border:0;background:none;color:inherit;cursor:pointer;padding:0;-webkit-tap-highlight-color:transparent}
+button:focus-visible{outline:4px solid #e04878;outline-offset:2px}
+button:disabled{opacity:.52;cursor:default}
+[hidden]{display:none!important}
+svg{display:block}
+#sky,#sky>svg{width:100%;height:100%;position:fixed;inset:0}
+#shell{width:874px;height:764px;position:absolute;transform-origin:top left;display:flex;align-items:center;justify-content:space-between}
+#poster{width:382px;position:relative;text-align:center;align-self:stretch;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.city,.daily{font-size:16px;letter-spacing:2px;background:var(--ink);color:var(--paper);display:flex;align-items:center;gap:11px;border:2px solid #fff4cf;border-radius:32px;padding:7px 19px;box-shadow:0 4px var(--shadow)}
+.light{border-radius:50%;background:#72efbc;width:12px;height:12px;box-shadow:0 0 12px #70ffc2}
+#poster h1{font-size:84px;font-weight:1000;line-height:1;letter-spacing:3px;margin:18px 0 0;transform:rotate(-5deg);color:#fff6d8;-webkit-text-stroke:12px var(--ink);paint-order:stroke fill;filter:drop-shadow(0 7px var(--ink)) drop-shadow(1px 2px 0 #fff4b6);z-index:1}
+#poster h1 span{font-size:93px;color:var(--sun)}
+#mascot{width:243px;transform:rotate(2deg);margin-top:14px}
+.tagline{font-weight:800;font-size:21px;letter-spacing:2px;line-height:1.5;color:var(--ink);background:#fff4d8;padding:7px 28px;margin:-24px 0 25px;transform:rotate(-2deg);border:3px solid var(--ink);border-radius:16px;box-shadow:0 4px var(--ink)}
+.ticket{display:flex;align-items:center;text-align:left;gap:17px;padding:10px 17px;background:var(--sun);border:3px solid var(--ink);border-radius:16px;box-shadow:0 5px var(--ink);font-size:20px;font-weight:900}
+.ticket b{margin-left:auto;font:900 32px/1 sans-serif}
+.ticket small{font-size:14px;display:block;font-weight:600;margin-top:3px}
+.punch{font:900 29px/1.6 Arial;border-right:2px dashed #826037;padding-right:15px}
+.daily{margin-top:22px;font-size:16px;letter-spacing:1px;padding:6px 20px}
+.ticket:hover,.daily:hover{transform:translateY(-2px)}
+#panel{overflow:hidden;width:450px;height:748px;position:relative;border-radius:32px;border:4px solid var(--ink);box-shadow:0 8px var(--shadow),0 25px 42px #38284a40;background:var(--paper)}
+header{height:62px;display:flex;align-items:center;gap:7px;padding:0 14px}
+#mode{font-size:18px;font-weight:900;letter-spacing:.4px;line-height:1.16;text-align:left;min-width:115px}
+#mode small{font-size:12px;display:block;color:#83645b;margin-top:4px;font-weight:700}
+#mode em{display:inline-block;vertical-align:middle;margin-left:4px;width:0;height:0;border:5px solid transparent;border-top-color:var(--ink);transform:translateY(2px)}
+#stops{display:flex;flex:1;align-items:center;justify-content:space-evenly;position:relative}
+#stops::before{content:"";position:absolute;height:4px;left:10%;right:10%;background:#beaa98}
+.stop{width:36px;height:41px;position:relative;display:grid;place-items:center}
+.stop span,.round{display:grid;place-items:center;background:#fffef3;border:2.5px solid var(--ink);border-radius:50%;font:900 16px/1 Arial;width:28px;height:28px;box-shadow:0 2px var(--ink)}
+.stop.active span{background:var(--sun);width:34px;height:34px;font-size:19px}
+.stop.passed span{background:#70e1b9}
+.round{width:35px;height:35px;font-size:22px}
+#route{height:44px;padding:0 15px;display:flex;gap:8px;align-items:center;background:#423755;color:var(--paper);font-weight:700}
+#route strong{font-size:15px;min-width:76px}
+#route .dot{display:grid;place-items:center;background:#fff7df;border-radius:50%;width:25px;height:25px}
+#route .past{background:#80718f;color:#fff;font-size:14px}
+#route .next{box-shadow:0 0 0 3px #fbc94f}
+#route .seq{display:flex;align-items:center;gap:6px;flex:1}
+#route .num{font:800 19px/1 Arial;color:#ffe490}
+#station{position:relative;height:137px;background:linear-gradient(#dab7d8,#ffcfac 76%,#ffe094 77%)}
+#platform{position:absolute;inset:0;border-bottom:5px solid #775269;background:repeating-linear-gradient(90deg,#6c5166 0 12px,transparent 12px 38px) left 50% bottom 0/100% 13px no-repeat}
+#platform:before{content:'';position:absolute;bottom:10px;left:0;right:0;height:7px;background:#8c7e98;border-block:2px solid var(--ink)}
+#car{position:absolute;inset:0}
+.train{position:absolute;left:22px;top:12px;width:363px;height:96px;border:3.5px solid var(--ink);border-radius:26px 16px 11px 12px;background:linear-gradient(#fff6d6 0% 8%,var(--paint) 8% 77%,#fffae7 77% 85%,var(--shade) 85%);box-shadow:inset 0 4px #ffffffa1}
+.windows{display:flex;gap:10px;margin:11px 0 0 17px}
+.window{background:#6c6282;border:3px solid var(--ink);border-radius:14px;box-shadow:inset 0 6px #514960;display:grid;place-items:center;width:87px;height:57px;overflow:hidden}
+.window>svg:first-child:not([width]){width:66px;animation:pop .22s ease-out}
+.window>svg[width]{filter:brightness(1.25);opacity:.7}
+.cab{position:absolute;width:101px;left:300px;bottom:-13px}
+.axles{position:absolute;bottom:-16px;left:20px;display:flex;gap:180px}
+.axles:before,.axles:after{content:"";width:48px;height:12px;border-radius:6px 6px 14px 14px;border:3px solid var(--ink);background:#7d748e}
+#row{height:88px;display:flex;align-items:center;justify-content:space-between;padding:0 17px;gap:8px;background:#fff3d4;border-bottom:3px solid #c89b79}
+#message{font-size:15px;line-height:1.5;font-weight:600;color:#6c514e;flex:1}
+#message b{font-size:18px;color:var(--ink);display:block;font-weight:900}
+#waiting{width:145px;height:80px;position:relative;display:flex;justify-content:center;align-items:flex-end}
+#waiting b{font-size:13px;color:#705047;font-weight:800;letter-spacing:2px}
+#bench{display:flex;gap:5px;position:absolute;top:11px;width:134px;height:43px;justify-content:center}
+#bench:before,#bench:after{background:#f9d395;border:2px dashed #ae744f;border-radius:11px;width:59px;content:""}
+#seats{width:134px;display:flex;gap:3px;justify-content:center;align-items:flex-end;position:absolute;top:0;border-bottom:5px solid #995c4a;height:59px}
+.seat{width:62px;min-height:48px;display:grid;place-items:center}
+.seat svg{width:63px}
+.seat i{color:#ae744f;font:700 22px/1 Arial;transform:translateY(4px)}
+#queues{position:relative;display:flex;height:334px;gap:6px;padding:9px 12px 10px;justify-content:center;background:repeating-linear-gradient(0deg,#99736018 0 2px,transparent 2px 61px),repeating-linear-gradient(90deg,#99736018 0 2px,#f6ddbb 2px 61px)}
+.lane{width:calc((100% - 24px)/5);max-width:124px;display:flex;flex:1;position:relative;align-items:center;flex-direction:column;justify-content:flex-start;background:#ffefd6;border-radius:20px;border:2px solid #d4ac8b;padding:18px 0 22px;transition:background .12s}
+.lane:before{content:"";position:absolute;top:5px;width:14px;height:7px;border-radius:2px;clip-path:polygon(50% 0,100% 100%,0 100%);background:#9e725f}
+.lane.empty{opacity:.45;background:#ead1ae}
+.lane:after{content:attr(data-lane);font:900 14px/1.4 Arial;position:absolute;bottom:3px;color:#855d58}
+.stackcat{display:block;position:relative;width:100%;height:var(--height);flex:none}
+.stackcat>svg{height:100%;width:100%;margin:auto;position:relative}
+.lane .stackcat:first-child{z-index:1}
+.lane .stackcat:first-child:before{content:"";position:absolute;inset:1px 4px;background:#ffda69;border:2.5px solid #ce8a42;border-radius:16px}
+.lane:not(.empty):hover{background:#fff9e8}
+.lane:not(.empty):active .stackcat:first-child{transform:translateY(-3px)}
+.lane:not(.empty):hover .stackcat:first-child svg{transform:translateY(-3px)}
+.lane.lock{background:#e2cbaa}
+.lane.lock .stackcat:first-child:before{background:#ffeed6;border-color:#b69978;border-style:dashed}
+.lane.recommend{box-shadow:0 0 0 4px #5141c2}
+.lane.recommend .stackcat:first-child{animation:bob .48s ease-in-out infinite alternate}
+footer{height:75px;padding:11px 14px 16px;display:flex;gap:10px;border-top:2px solid #ad7b62}
+footer button,#sheet button{font-size:17px;font-weight:800;border:2.5px solid var(--ink);border-radius:15px;box-shadow:0 4px var(--ink);background:#fffaf0;display:flex;align-items:center;justify-content:center;gap:8px}
+footer button{flex:1}
+footer button:active:not(:disabled),#sheet button:active,.round:active{transform:translateY(2px);box-shadow:0 1px var(--ink)}
+#hint,#sheet .major{background:var(--sun)}
+#overlay{position:absolute;z-index:10;inset:0;background:#2c214d9c;display:grid;align-items:center;justify-items:center}
+#sheet{width:380px;position:relative;padding:25px 25px 28px;background:var(--paper);border:3px solid var(--ink);border-radius:28px;box-shadow:0 7px var(--ink);text-align:center;animation:pop .18s ease-out}
+#sheet h2{font-weight:900;margin:0 0 10px;font-size:26px}
+#sheet p{font-size:16px;line-height:1.66;color:#594256;margin:4px 0 12px}
+#sheet button{width:100%;height:49px;margin-top:13px}
+#sheet button.smallx{position:absolute;right:15px;top:1px;width:35px;height:35px;border-radius:50%}
+#sheet .tip{text-align:left;background:#f8e5c6;padding:12px 16px;border-radius:15px}
+#sheet .medal{width:112px;margin:0 auto 4px}
+#sheet .tag{display:inline-block;border-radius:2em;padding:5px 14px;color:#fff7df;background:#504468;font-size:14px;margin-bottom:12px}
+#sheet .alt{background:#abefd7}
+#panel.busy #queues,#panel.busy footer{pointer-events:none}
+.flycat{z-index:8;position:absolute;pointer-events:none}
+#shell.compact{width:450px;height:748px}
+#shell.compact #poster{display:none}
+@keyframes pop{0%{transform:scale(.88);opacity:.6}75%{transform:scale(1.04)}100%{transform:scale(1);opacity:1}}
+@keyframes bob{to{transform:translateY(-6px)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+#mode{font-size:17px;min-width:116px}
+#mode small{font-size:12px;color:#705563}
+#route{padding:0 14px;gap:6px}
+#route strong{min-width:64px}
+#route .num{font-size:18px}
+#route .seq{gap:5px}
+#route .dot{width:24px;height:24px}
+#route .next{background:#fffbed;box-shadow:0 0 0 3px #ffcf42}
+#station{height:127px}
+#platform:before{bottom:6px}
+.train{top:7px}
+#row{height:84px;gap:4px;padding:0 15px;border-bottom:2px solid #dbaa81}
+#message{font-size:14px;line-height:1.6}
+#message b{font-size:17px}
+#message .violet{color:#7648ad}
+#waiting{width:140px;height:76px}
+#waiting b{font-size:12px;letter-spacing:1px;line-height:1.4}
+#seats{height:57px;gap:4px}
+.seat{position:relative;height:43px;min-height:43px;flex:1;align-items:center;margin-bottom:1px}
+.seat:before{content:"";position:absolute;inset:1px 0;border:2px dashed #ae744f;border-radius:10px;background:#f9d395}
+.seat svg{width:100%;height:100%;position:absolute;bottom:1px;transform:scale(1.11);overflow:visible}
+.seat i{transform:none;position:relative;font-size:20px}
+.seat.extra:before{background:#a0eccb;border-color:#368b77;border-style:solid}
+.seat.extra i,#seatLabel.extra{color:#317865}
+#progress{background:#fbe4c2;padding:0 16px;height:26px;display:flex;align-items:center;justify-content:space-between;gap:5px;font-size:12px;color:#694b50;letter-spacing:.15px}
+#progress span{display:flex;align-items:center;gap:4px}
+#progress strong{color:#633d8e}
+#progress .solo{color:#885125}
+#progress .marker{width:14px;height:14px;border:2px solid #7753a5;border-radius:4px;background:#e6d7ff;display:inline-block}
+#progress .miniTicket{width:16px;height:12px;display:inline-block;background:#ffc449;border:1.5px solid #af6925;clip-path:polygon(0 0,100% 0,100% 35%,86% 50%,100% 65%,100% 100%,0 100%,0 65%,14% 50%,0 35%)}
+#queues{height:322px;padding:3px 11px 8px;gap:6px}
+.lane{padding-top:16px}
+.lane:after{bottom:1px}
+.lane:before{top:4px}
+.lane:not(.lock):not(.empty):before{background:#94542e}
+.lane .stackcat{isolation:auto;position:relative}
+.lane .stackcat.duo{z-index:2}
+.lane .stackcat.duo:before,.lane:not(.empty) .stackcat.duo:first-child:before{content:"";position:absolute;inset:1px 3px auto;height:calc(var(--height) * 2 - 2px);background:#e2d6ff;border-radius:15px;border:2px solid #926ebd;box-sizing:border-box;z-index:0}
+.lane:not(.empty) .stackcat.duo:first-child:before{border:3px solid #7142ac;background:#d6c1ff;box-shadow:inset 0 0 0 2px #fff1ce}
+.lane:not(.empty).lock .stackcat.duo:first-child:before{background:#d7c8e5;border:2px dashed #947ba3;box-shadow:none}
+.stackcat.duo+span{z-index:2}
+.stackcat.duo>svg,.stackcat.duo+.stackcat>svg{transform:translateX(-2px) scale(.92)}
+.stackcat .chain{width:20px;height:24px;position:absolute;right:0;bottom:-12px;background:#654198;border-radius:10px;box-shadow:0 0 0 2px #fff4dd;display:grid;place-items:center;z-index:4}
+.chain svg{width:13px;height:19px}
+.lane.recommend{box-shadow:0 0 0 3px #178060;background:#caffdd}
+.lane.recommend .stackcat:first-child{animation:none}
+.lane.recommend:before{background:#12854d;width:18px;height:8px;transform:rotate(180deg)}
+.lane.lock{opacity:.84}
+.lane.empty{opacity:.52}
+.lane:not(.empty):active .stackcat.duo:first-child,.lane:not(.empty):hover .stackcat.duo:first-child>svg{transform:none}
+#stops .stop.gold span{background:#ffdc61;color:#403039}
+#stops .stop.active span{border:3px solid #352443;background:#ffd65c;box-shadow:0 2px #352443,0 0 0 2px #fff2ca}
+#sheet{padding:22px 23px 25px;width:383px;max-height:700px;overflow:auto;scrollbar-width:thin}
+#sheet .tag{font-size:15px}
+#sheet .medal{width:103px}
+#sheet .goldTicket{padding:9px 20px;font-size:16px;font-weight:900;background:#ffda77;border:2px solid #a76031;border-radius:10px;margin:9px auto 12px;color:#674127;letter-spacing:1.5px;display:inline-block;box-shadow:0 3px #e79743}
+#sheet button{margin-top:12px}
+#sheet h2{font-size:25px}
+#sheet .ticketTip{font-size:14px;padding:7px 13px;border-radius:10px;background:#f0e6fb;color:#614187}
+#sheet .ribbonDemo{margin:13px auto;display:flex;gap:4px;align-items:center;justify-content:center}
+#sheet .ribbonDemo span{border-radius:14px;padding:2px 8px;background:#e2d6ff;display:flex;border:2px solid #7142ac}
+#sheet .ribbonDemo span svg{width:49px}
+#sheet .ribbonDemo small{font-size:14px;color:#6e4c87;line-height:1.65;text-align:left}
+#sheet .ribbonDemo b{font:900 22px Arial;color:#765196;padding:0 8px}
+#sheet p{font-size:16px}
+#sheet .ticketTip b{color:#563280}
+#sheet .tokens{margin:11px auto 20px;display:flex;justify-content:center;gap:9px}
+#sheet .tokens i{font-style:normal;display:grid;place-items:center;width:40px;height:44px;background:#e7d4b9;border-radius:9px;font-size:18px;font-weight:900;border:2px dashed #a78963}
+#sheet .tokens i.gold{background:#ffcf59;border-style:solid;border-color:#8e572a}
+#sheet .tokens i.won{background:#aee9d1;border-color:#59a186}
+#sheet .rescue{background:#9de8cd}
+button:disabled{opacity:.48}
+#poster .tagline{font-size:19px}
+#poster .ticket{min-width:306px}
+#poster .ticket small{margin-top:2px}
+#poster .daily{padding-inline:18px}
+#shell.compact #panel{box-shadow:0 5px var(--shadow)}
+#shell.compact #mode{min-width:108px}
+#overlay{z-index:40}
+#help{flex-shrink:0}
+footer button{gap:5px;white-space:nowrap}
+footer button .uses{font:800 13px/1.4 "Microsoft YaHei","PingFang SC",sans-serif;border-radius:8px;padding:2px 6px;background:#453457;color:#fff9ea}
+footer #restart{flex:.86}
+footer button:disabled{opacity:.68}
+footer button.spent,footer #hint.spent{background:#ece3d6;border-color:#927f79;box-shadow:0 3px #927f79;color:#716160;opacity:1}
+footer button.spent .uses{background:#d8c9bb;color:#625152}
+.lane.express{background:#fff9d2;border-color:#b48237}
+.lane.express:before{background:#8c571b}
+.lane.express .stackcat:first-child:after{position:absolute;content:"";inset:0 2px;border:3px solid #cf791d;border-radius:14px;box-shadow:0 0 0 1px #fff7db;pointer-events:none}
+.lane.express .stackcat.duo:first-child:after{inset:0 2px auto;height:calc(var(--height) * 2 - 5px)}
+.lane.split .stackcat.duo:first-child:after{inset:0 2px;height:auto}
+.lane.split .stackcat.duo:first-child:before{border-style:dashed}
+.lane.split .stackcat.duo:first-child .chain{background:#876da4}
+#sheet .tip b{color:#5e3391}
+</style>
+</head>
+<body>
+<div id="sky"></div>
+<div id="shell">
+  <aside id="poster">
+    <div class="city"><span class="light"></span> 喵 城 地 铁　<span>✦</span>　联 票 线 </div>
+    <h1><span>猫猫</span><br>末班车</h1>
+    <div id="mascot"></div>
+    <p class="tagline">紫框里的两只猫，<br>共用一张双猫联票。</p>
+    <button class="ticket" id="clip" type="button"><span class="punch" id="badge">02</span><span id="leftText"></span></button>
+    <button class="daily" id="daily">今日五关</button>
+  </aside>
+  <main id="panel">
+    <header>
+      <button id="mode" aria-label="查看金票与选择线路"></button>
+      <nav id="stops" aria-label="选择关卡"></nav>
+      <button class="round" id="sound" aria-label="切换音效"></button>
+      <button class="round" id="help" aria-label="玩法说明">?</button>
+    </header>
+    <div id="route"></div>
+    <div id="station">
+      <div id="platform"></div><div id="car"></div>
+    </div>
+    <div id="row">
+      <div id="message" role="status" aria-live="polite"></div>
+      <div id="waiting"><div id="seats"></div><b id="seatLabel">候车区</b></div>
+    </div>
+    <div id="progress"></div><div id="queues"></div>
+    <footer>
+      <button id="undo">撤回</button>
+      <button id="restart">重开</button>
+      <button id="hint">提示</button>
+    </footer>
+    <div id="overlay" hidden><article id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle"></article></div>
+  </main>
+</div>
+<script>
+'use strict'
+// 小写字母标记联票的第一只。按顺序处理，第二只没空位时留在原列队首。
+const Trip=(()=>{
+ const linked=v=>!!v&&v[0]>='a'&&v[0]<='z'
+ const color=v=>v?v[0].toUpperCase():''
+ const first=(d,cap=2)=>({line:d.line,q:d.q.slice(),i:0,n:0,h:'',cap})
+ const done=s=>s.i===s.line.length
+ const key=s=>s.cap+':'+s.i+':'+s.n+':'+s.h+':'+s.q.join('-')
+ const seats=s=>s.h.length
+ // 只看当前队首。上车不占候车椅，能上车时同伴绝不能阻挡它。
+ const matches=(s,k)=>!done(s)&&!!s.q[k]&&color(s.q[k])===s.line[s.i]
+ const canStart=(s,k)=>!done(s)&&!!s.q[k]&&(s.h.length<s.cap||matches(s,k))
+ const blocked=s=>!done(s)&&s.h.length===s.cap&&!s.q.some((_,k)=>matches(s,k))
+ const step=(s,k,events)=>{
+   if(!canStart(s,k))return null
+   const z={...s,q:s.q.slice()},count=linked(z.q[k])?2:1
+   const out=events?[]:null
+   function board(c,from,index){
+     if(out)out.push({c,from,index,to:'car',spot:z.n})
+     if(++z.n===3){
+       z.i++;z.n=0
+       if(out)out.push({to:'depart',next:z.line[z.i],i:z.i})
+     }
+   }
+   for(let j=0;j<count;j++){
+     // 首只可能触发发车、自动换乘和座位释放。第二只必须按更新后的状态判断。
+     if(j>0&&!canStart(z,k))break
+     const c=color(z.q[k])
+     z.q[k]=z.q[k].slice(1)
+     if(c===z.line[z.i])board(c,k,j)
+     else if(z.h.length<z.cap){
+       if(out)out.push({c,from:k,index:j,to:'wait',spot:z.h.length})
+       z.h+=c
+     }else return null
+     while(!done(z)){
+       const col=z.line[z.i],pos=z.h.indexOf(col)
+       if(pos<0)break
+       z.h=z.h.slice(0,pos)+z.h.slice(pos+1)
+       board(col,'wait',pos)
+     }
+   }
+   if(out)events.push(...out)
+   return z
+ }
+ function moves(s){
+   const a=[]
+   for(let i=0;i<s.q.length;i++){
+     const z=step(s,i)
+     if(z)a.push({k:i,z})
+   }
+   return a
+ }
+ function solver(){
+   const cache=new Map()
+   const best=s=>{
+     if(done(s))return []
+     const id=s.line+'|'+key(s)
+     if(cache.has(id))return cache.get(id)
+     const a=moves(s).sort((a,b)=>b.z.i-a.z.i||b.z.n-a.z.n||a.z.h.length-b.z.h.length)
+     for(const {k,z} of a){
+       const tail=best(z)
+       if(tail){
+         const path=[k,...tail]
+         cache.set(id,path)
+         return path
+       }
+     }
+     cache.set(id,null)
+     return null
+   }
+   return best
+ }
+ function rescue(s,history,solve){
+   if(s.cap!==2||done(s))return null
+   for(let j=history.length;j>=0;j--){
+     const base=j===history.length?s:history[j]
+     const z={...base,cap:3}
+     const path=solve(z)
+     if(path)return {state:z,keep:j,back:history.length-j}
+   }
+   return null
+ }
+ return {linked,color,first,done,key,seats,matches,canStart,blocked,step,moves,solver,rescue}
+})()
+if(typeof module!=='undefined'&&module.exports)module.exports=Trip
+
+const bank=[[{"q":["oB","oB","oB"],"line":"OB"},{"q":["oGGPP","bPBPO","GGOOG","OoBbP","bGPB"],"line":"OBPGBOGP"},{"q":["BPPOB","GGBOG","bGoG","GBpB"],"line":"BPGBOG"},{"q":["gOBOO","gPpBB","gPGGO","PpBBG","POoB"],"line":"PBOGPBOG"},{"q":["OBoBgB","oGOPPG","BPGOGO","PBGOpG","gOGoPB"],"line":"GOPBGOPBGO"}],[{"q":["oB","oB","oB"],"line":"OB"},{"q":["OoBGB","gPPgP","BPGpG","GOBBO","OpOB"],"line":"OBPGBOGP"},{"q":["BBOBB","OpGGP","PBBG","gOGG"],"line":"BGOPBG"},{"q":["oBpGB","GGbOB","oPoPG","PPBOO","PgBG"],"line":"PBOGPBOG"},{"q":["OpGBbG","OGoGGO","BOOpBP","gObPpO","GGBOGP"],"line":"GOPBGOPBGO"}],[{"q":["oB","oB","oB"],"line":"OB"},{"q":["BBOBB","oGOG","GGbP","OpBG","POGO"],"line":"OBGPOGB"},{"q":["GBBGG","BBoGO","pBPB","PGGO"],"line":"BGOPBG"},{"q":["OGgPB","BGBP","OPbG","PPbG","pGBO"],"line":"PGBOPGB"},{"q":["gPoGBB","GbOBPG","ObObG","BPPGO","ObPpB"],"line":"GBOBPGOPB"}],[{"q":["oB","oB","oB"],"line":"OB"},{"q":["OPBGG","PPGgP","BPGBO","gOBoB","OoPB"],"line":"OBPGBOGP"},{"q":["BBPG","ObOO","PbPB","bGG"],"line":"BPGOB"},{"q":["pBBPP","GOOGG","PGoPO","BBpOB","GGoB"],"line":"PGBOBGOP"},{"q":["gOBOpG","GPoPPG","GPGPB","oBGGB","BbOgO"],"line":"GPBOGPOBG"}],[{"q":["oB","oB","oB"],"line":"OB"},{"q":["OGOoB","bOBB","BbGP","oPPG","PPoP"],"line":"OBPGOPB"},{"q":["BBpBG","oPGbO","GBGG","PBOG"],"line":"BPGBOG"},{"q":["POBGG","bPGB","oPbG","pBGP","GbOP"],"line":"PGBOPGB"},{"q":["GbOPPO","pGbGBP","GOoBB","BgBBP","GOBpO"],"line":"GBOBPGOPB"}],[{"q":["oB","oB","oB"],"line":"OB"},{"q":["OOBOG","pGGB","OPOP","GBGB","bOgB"],"line":"OBOGPBG"},{"q":["PgPO","GBBO","oGBB","BbP"],"line":"BPGOB"},{"q":["POpBO","PGBoB","OpGPP","BGGBG","oBGO"],"line":"PBOGPBOG"},{"q":["gBGPoB","POGGOP","PoGBG","oGpGB","gOBpB"],"line":"GPBOGPOBG"}],[{"q":["oB","oB","oB"],"line":"OB"},{"q":["bPbP","OGbG","OBpB","BOO","OGO"],"line":"OBPGBO"},{"q":["BBPO","pGGB","PBGB","ObO"],"line":"BPGOB"},{"q":["gPBOG","PBBoB","PPGoB","GGOOP","BPgO"],"line":"PGBOBGOP"},{"q":["OoGbOB","gBOBgB","OGGPPB","PgPBGG","pGBoBP"],"line":"GPBOBGOPBG"}],[{"q":["oB","oB","oB"],"line":"OB"},{"q":["OPGgP","PBpB","oBOO","OBBO","BPPG"],"line":"OBPGOPB"},{"q":["OOBGG","BGGBB","bPoB","GGPP"],"line":"BGOPBG"},{"q":["PGGpB","gOOBB","GBgBG","pOoPO","PObP"],"line":"PGOBOPGB"},{"q":["PPoGpG","oGPgBB","gPgBB","OOGOG","gObPB"],"line":"GPBOGPOBG"}]]
+const $=id=>document.getElementById(id)
+const ink='#332940'
+const lines={
+ O:{name:'橘星',tone:'#ff9b47',fur:'#ffb153',shade:'#ed742c',light:'#fff3cc',shape:'星'},
+ B:{name:'蓝滴',tone:'#5ba9ff',fur:'#81c8ff',shade:'#408be4',light:'#e0f7ff',shape:'水滴'},
+ P:{name:'粉心',tone:'#ff82a4',fur:'#ffa0b8',shade:'#eb5d89',light:'#ffe8ed',shape:'爱心'},
+ G:{name:'绿叶',tone:'#4ed2a8',fur:'#72dfb3',shade:'#29aa8c',light:'#e6ffeb',shape:'叶子'}
+}
+const svg=(v,body,extra='')=>'<svg viewBox="'+v+'" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" '+extra+'>'+body+'</svg>'
+const stroke=' stroke="'+ink+'" stroke-linejoin="round" stroke-linecap="round"'
+function symbol(c,size=24) {
+ const paths={
+  O:'<path d="M12 1 15.3 8 23 9 17.5 14.5 18.8 22 12 18.4 5.2 22 6.5 14.5 1 9 8.7 8Z"/>',
+  P:'<path d="M12 22C-9 9 6-3 12 6 18-3 33 9 12 22Z"/>',
+  B:'<path d="M12 1Q3 11 3 15A9 8 0 0 0 21 15Q21 11 12 1Z"/><path d="M7 14q-.4 4 4 4" fill="none" stroke="#fff" stroke-width="2"/>',
+  G:'<path d="M4 19Q-2 5 21 2Q24 22 7 21Z"/><path d="M2 23 15 9" fill="none"/>'}
+ return svg('0 0 24 24','<g fill="'+lines[c].tone+'" '+stroke+' stroke-width="1.8">'+paths[c]+'</g>','width="'+size+'" height="'+size+'"')
+}
+function cat(c,k=0,staff=false) {
+ const {fur,shade,light}=lines[c]
+ const eyes=k%7===5?'<path d="M24 42q4-8 9 0m14 0q5-8 9 0" fill="none" '+stroke+' stroke-width="3.4"/>':
+ '<g fill="'+ink+'"><ellipse cx="29" cy="40" rx="3.1" ry="4.1"/><ellipse cx="51" cy="40" rx="3.1" ry="4.1"/></g><g fill="#fff"><circle cx="28.2" cy="38.6" r=".95"/><circle cx="50.2" cy="38.6" r=".95"/></g>'
+ return svg('0 0 80 72',
+ '<ellipse cx="40" cy="66" rx="31" ry="4.6" fill="#482140" opacity=".15"/>'+
+ '<path d="M19 50Q9 66 20 66H60Q69 65 61 51Z" fill="'+shade+'" '+stroke+' stroke-width="2.8"/>'+
+ '<path d="M11 28 12 11Q13 4 19 7L31 14Q40 12 49 14L61 7Q67 4 68 11L69 28Q77 42 69 52Q62 61 40 61Q18 61 11 52Q3 42 11 28Z" fill="'+fur+'" '+stroke+' stroke-width="3.1"/>'+
+ '<path d="m16 23 1-11 9 5zm48 0-1-11-9 5z" fill="#ff726a"/>'+
+ '<path d="M14 49Q23 50 32 43Q40 38 48 43Q57 50 66 49Q61 59 40 59Q19 59 14 49" fill="#fff5d9"/>'+
+ '<g fill="'+shade+'"><path d="m31 16 3 8 2-9m2 0 2 9 3-9m1 0 2 9 4-8"/><path d="m9 36 9 3-9 2m62-5-9 3 9 2"/></g>'+
+ '<g fill="#ff706d" opacity=".68"><ellipse cx="21" cy="46" rx="5" ry="2.8"/><ellipse cx="59" cy="46" rx="5" ry="2.8"/></g>'+eyes+
+ '<path d="M36 45q1 4 4 1 3 3 4-1m-4 1v-2" '+stroke+' stroke-width="1.7" fill="none"/><path d="M37.5 42.5h5l-2.5 3z" fill="'+ink+'"/>'+
+ '<path d="M6 43 16 45M8 49 16 48M74 43 64 45M72 49 64 48" '+stroke+' stroke-width="1.6"/>'+
+ '<path d="M16 63Q18 55 25 58Q32 59 30 66H18Q15 66 16 63M50 66Q48 59 55 58Q62 55 64 63Q65 66 62 66Z" fill="'+light+'" '+stroke+' stroke-width="2.5"/>'+
+ (staff?'':'<g transform="translate(31 18) scale(.75)">'+symbol(c,24)+'</g>'))
+}
+function conductor(){
+ return svg('0 0 300 297',
+ '<path d="M51 227Q15 199 18 165Q23 143 37 164Q35 197 76 195Z" fill="#efa34c" '+stroke+' stroke-width="6"/>'+
+ '<path d="M25 185 39 180m-5 22 13-11" '+stroke+' stroke-width="5"/>'+
+ '<path d="M85 162Q46 203 67 258H226Q248 198 213 173Z" fill="#515597" '+stroke+' stroke-width="6"/>'+
+ '<path d="M110 188 153 244 181 189Z" fill="#fff8e3" '+stroke+' stroke-width="5"/>'+
+ '<path d="m135 202 28 1-6 12 7 12-11 16-11-14 5-14Z" fill="#f9674a" '+stroke+' stroke-width="3"/>'+
+ '<g transform="translate(22 -2) scale(.855)">'+cat('O',0,true).replace(/<path d="M16 63[^>]*\/>/,'')+'</g>'+
+ '<g transform="rotate(-9 143 52)"><path d="M79 58Q34 25 104 11Q166-6 203 22Q229 39 192 58Z" fill="#494f8e" '+stroke+' stroke-width="6"/>'+
+ '<path d="M74 51Q139 37 198 51L198 66Q126 56 74 67Z" fill="#ffd259" '+stroke+' stroke-width="5"/>'+
+ '<path d="M77 66Q153 46 202 66Q166 94 96 77Z" fill="#292944" '+stroke+' stroke-width="5"/>'+
+ '<circle cx="132" cy="38" r="16" fill="#ffd054" '+stroke+' stroke-width="4"/><path d="M120 38h24m-12-7v15" '+stroke+' stroke-width="4"/></g>'+
+ '<path d="M32 257h236v23H32z" fill="#ffb055" '+stroke+' stroke-width="6"/><path d="M28 253h240" stroke="#fff5d6" stroke-width="7"/>'+
+ '<path d="M63 250Q65 217 95 222Q116 226 112 253L103 262H72Z" fill="#ffe7c9" '+stroke+' stroke-width="5"/>'+
+ '<path d="M79 261v-10m13 10v-11" '+stroke+' stroke-width="3"/>'+
+ '<g transform="translate(19 2) rotate(17 229 201)"><path d="M206 260V170H225V260Z" fill="#ffc168" '+stroke+' stroke-width="5"/>'+
+ '<circle cx="216" cy="143" r="43" fill="#fff0cd" '+stroke+' stroke-width="6"/><circle cx="216" cy="143" r="32" fill="#40c994" '+stroke+' stroke-width="3"/>'+
+ '<path d="m198 144 12 13 22-26" fill="none" stroke="#fffae3" stroke-width="8" stroke-linecap="round"/><rect x="193" y="206" width="46" height="39" rx="17" fill="#fff0cf" '+stroke+' stroke-width="5"/><path d="M196 221h10m-10 11h10" '+stroke+' stroke-width="3"/></g>')
+}
+function city(){
+ const house=(j,near)=>{
+   const w=near?116:85,h=90+(j*53+88)%205
+   const x=j*w-40,y=(near?937:869)-h
+   let block='<rect width="'+w+'" height="'+(h+200)+'" rx="3"/><rect x="12" y="-20" width="37" height="26"/>'
+   if(j%3===1)block+='<path d="M27-8V-71M15-45H39" stroke="currentColor" stroke-width="4"/>'
+   for(let y=16;y<h;y+=28)for(let a=8;a<w-14;a+=21)block+='<rect x="'+a+'" y="'+y+'" width="12" height="14" rx="2" fill="'+((j+a*5+y*3)%7<3?'#ffd38c':'#525584')+'" opacity="'+(near?'.7':'.4')+'"/>'
+   return '<g transform="translate('+x+' '+y+')">'+block+'</g>'
+ }
+ const row=(near)=>Array.from({length:near?18:24},(_,i)=>house(i,near)).join('')
+ return svg('0 0 1920 1080',
+ '<defs><linearGradient id="sunset" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#595aaa"/><stop offset=".38" stop-color="#aa86c5"/><stop offset=".62" stop-color="#ffac96"/><stop offset=".76" stop-color="#ffd193"/><stop offset="1" stop-color="#ffb58c"/></linearGradient></defs>'+
+ '<path fill="url(#sunset)" d="M0 0h1920v1080H0z"/>'+
+ '<circle cx="1584" cy="250" r="107" fill="#ffddb0" opacity=".12"/><circle cx="1584" cy="250" r="80" fill="#ffefb9"/>'+
+ Array.from({length:49},(_,i)=>'<path transform="translate('+((i*343+54)%1920)+' '+((i*83+32)%555)+') scale('+(i%4+1)/4+')" d="M0-10 2-2 9 0 2 2 0 10-2 2-9 0-2-2Z" fill="#fff9db" opacity=".8"/>').join('')+
+ '<g fill="#ffe8be" opacity=".36"><path d="M-80 348H460Q443 318 368 320Q330 268 255 298Q192 225 88 279Q-5 249-80 348M1336 354H2133V252Q1995 194 1865 258Q1705 200 1650 302Q1557 283 1514 327Q1397 318 1336 354M111 565h850q-45-42-170-36-40-67-140-50-90-83-220 9-100-33-180 36-83-4-140 41"/></g>'+
+ '<g fill="#967fa7" color="#967fa7">'+row(false)+'</g>'+
+ '<g fill="#55527e" color="#55527e">'+row(true)+'</g>'+
+ '<g fill="none" stroke="#37335c" stroke-width="5"><path d="M-10 89Q110 179 230 192Q765 450 1715 460Q1858 431 1940 371M-10 45Q92 156 230 166Q945 434 1715 420Q1824 414 1940 312"/><path d="M230 895V120M1715 990V349" stroke-width="22"/><path d="M151 160h158m-158 46h158M1628 409h173m-173 43h173" stroke-width="12"/></g>'+
+ '<g fill="#37335c"><path d="M0 876h1920v11H0zm0 76h1920v128H0z"/>'+Array.from({length:50},(_,i)=>'<rect x="'+i*40+'" y="879" width="7" height="75"/>').join('')+'</g>',
+ 'preserveAspectRatio="xMidYMid slice"')
+}
+function cabin(c,n){
+ let windows=''
+ for(let i=0;i<3;i++) windows+='<div class="window" id="car'+i+'">'+(i<n?cat(c,i):symbol(c,29))+'</div>'
+ return '<div class="train" style="--paint:'+lines[c].tone+';--shade:'+lines[c].shade+'"><div class="windows">'+windows+'</div><div class="cab">'+
+ svg('0 0 88 105','<path d="M14 30V4L36 14H56L77 3V34Z" fill="var(--paint)" '+stroke+' stroke-width="3.4"/><path d="M8 31Q11 15 27 15H63Q80 15 82 35L86 74Q86 91 74 93H12Q2 92 4 76Z" fill="var(--paint)" '+stroke+' stroke-width="3.6"/><rect x="13" y="25" width="63" height="38" rx="13" fill="#403751" '+stroke+' stroke-width="3"/><path d="M19 38 27 30M26 41 37 30" stroke="#726a89" stroke-width="3" stroke-linecap="round"/><path d="M33 44v6m22-6v6m-15-1q5 6 9 0" stroke="#fff6db" stroke-width="3.6" fill="none" stroke-linecap="round"/><circle cx="19" cy="76" r="6" fill="#fff7cf" '+stroke+' stroke-width="2.5"/><circle cx="70" cy="76" r="6" fill="#fff7cf" '+stroke+' stroke-width="2.5"/><rect x="21" y="89" width="47" height="10" rx="4" fill="#666481" '+stroke+' stroke-width="3"/>')+
+ '</div><div class="axles"></div></div>'
+}
+const drawIcon=path=>svg('0 0 24 24','<path d="'+path+'" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>','width="21" height="21"')
+const icons={undo:drawIcon('M9 5 3 11l6 6M4 11h11q6 0 6 6v2'),restart:drawIcon('M4 5v6h6M4 11a8 8 0 1 1 3 8'),hint:drawIcon('M9 17h6m-5 4h4M8 14C1 6 9 3 12 3s11 3 4 11'),mute:drawIcon('M3 9v6h4l5 4V5L7 9ZM16 9l6 6m0-6-6 6'),audio:drawIcon('M3 9v6h4l5 4V5L7 9ZM16 9q3 3 0 6M19 5q6 7 0 14')}
+
+function fit(){
+  const w=innerWidth,h=innerHeight
+  const single=w<770||w/h<1.06
+  shell.classList.toggle('compact',single)
+  const x=single?450:874,y=single?748:764
+  scale=Math.min((w-(single?6:28))/x,(h-14)/y,1.42)
+  shell.style.cssText='transform:scale('+scale+');left:'+((w-x*scale)/2)+'px;top:'+((h-y*scale)/2)+'px'
+}
+function fx(kind){
+  if(quiet)return
+  try{
+    if(!audio)audio=new (window.AudioContext||window.webkitAudioContext)()
+    if(audio.state==='suspended')audio.resume()
+    const o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime
+    const [a,b,d]=kind==='start'?[270,680,.13]:kind==='go'?[220,90,.26]:kind==='oops'?[180,91,.17]:kind==='back'?[550,245,.09]:[390,660,.08]
+    o.type='sine'
+    o.frequency.setValueAtTime(a,t);o.frequency.exponentialRampToValueAtTime(b,t+d)
+    g.gain.setValueAtTime(.001,t);g.gain.linearRampToValueAtTime(.10,t+.009);g.gain.exponentialRampToValueAtTime(.0005,t+d)
+    o.connect(g);g.connect(audio.destination);o.start();o.stop(t+d)
+  }catch{quiet=true;iconSound()}
+}
+function iconSound(){
+  $('sound').innerHTML=quiet?icons.mute:icons.audio
+  $('sound').setAttribute('aria-pressed',String(!quiet))
+  $('sound').setAttribute('aria-label',quiet?'开启音效':'关闭音效')
+}
+async function motion(node,frames,duration){
+  if(!node||!node.animate||less)return
+  const anim=node.animate(frames,{duration,easing:'cubic-bezier(.23,.75,.36,1)'})
+  // A background tab can suspend the animation clock. Keep turn completion independent of painting.
+  const guard=setTimeout(()=>anim.cancel(),duration+55)
+  try{await anim.finished}catch{}finally{clearTimeout(guard)}
+}
+async function fly(from,to,c){
+  if(!from||!to||less)return
+  const a=from.getBoundingClientRect(),b=to.getBoundingClientRect(),p=panel.getBoundingClientRect()
+  const node=document.createElement('div')
+  node.className='flycat'
+  node.innerHTML=cat(c)
+  const x=(a.x+a.width/2-p.x)/scale-36,y=(a.y+a.height/2-p.y)/scale-34
+  node.style.cssText='width:64px;left:'+x+'px;top:'+y+'px;'
+  panel.append(node)
+  const dx=(b.x+b.width/2-a.x-a.width/2)/scale,dy=(b.y+b.height/2-a.y-a.height/2)/scale
+  await motion(node,[{transform:'translate(0,0)'},{transform:'translate('+dx*.45+'px,'+(dy*.5-23)+'px) rotate(-8deg)'},{transform:'translate('+dx+'px,'+dy+'px)'}],185)
+  node.remove()
+}
+const panel=$('panel'),shell=$('shell')
+const T=Trip,less=window.matchMedia('(prefers-reduced-motion: reduce)').matches
+const names=['双猫试乘','满座危机','河滨公园','潮汐换乘','午夜终点']
+const date=new Date(),day=Math.floor(Date.UTC(date.getFullYear(),date.getMonth(),date.getDate())/86400000)
+const storeKey='metro.pair.v2'
+const loadMedals=()=>{try{return JSON.parse(localStorage.getItem(storeKey))||{}}catch{return {}}}
+const medals=loadMedals()
+let scale=1,quiet=true,audio,working=false,level=1,mode='challenge',original,state,solve,trail=[],attempts=0,reversals=0,tips=0,helped=false,highlight=-1,popup='',nextMsg,offer=null
+const chain='<i class="chain">'+svg('0 0 16 24','<path d="M10 11a5 5 0 0 0 3-5V5a5 5 0 0 0-10 0v2a5 5 0 0 0 3 4m0 2a5 5 0 0 0-3 5v1a5 5 0 0 0 10 0v-2a5 5 0 0 0-3-4M8 7v10" stroke="#fffaf3" fill="none" stroke-width="2.2" stroke-linecap="round"/>')+'</i>'
+function board(m,i){
+  if(m==='challenge'||i===0)return bank[0][i]
+  const d=bank[1+(day+i*2)%7][i]
+  const alter=v=>[...v].map(c=>{
+    const shift=(day+i)%4
+    const u='OBPG'[('OBPG'.indexOf(c.toUpperCase())+shift)%4]
+    return c===c.toLowerCase()?u.toLowerCase():u
+  }).join('')
+  const q=d.q.map(alter)
+  return {line:alter(d.line),q:day%2?q.reverse():q}
+}
+const catName=c=>lines[c.toUpperCase()].name[0]+'猫'
+// 每次重开后重新计数。撤回、提示和复活的用量独立于队列历史。
+const limits=Object.freeze({undo:1,hint:1})
+const remaining=key=>Math.max(0,limits[key]-(key==='undo'?reversals:tips))
+const canUndo=()=>remaining('undo')>0&&trail.length>0&&!T.done(state)
+const canHint=()=>remaining('hint')>0&&!T.done(state)
+function toolsUI(){
+  for(const key of ['undo','hint']){
+    const el=$(key),left=remaining(key),title=key==='undo'?'撤回':'提示'
+    el.disabled=key==='undo'?!canUndo():!canHint()
+    el.classList.toggle('spent',left===0)
+    el.setAttribute('aria-label',title+'，本局剩余 '+left+' 次')
+    el.title=!left?'本局'+title+'已用完，重开本关恢复':key==='undo'&&!trail.length?'先走一步再撤回':title+'一步，本局剩余 '+left+' 次'
+    el.innerHTML=icons[key]+'<span>'+title+'</span><span class="uses" aria-hidden="true">'+(left?left+'次':'用完')+'</span>'
+  }
+}
+const gold=()=>reversals===0&&tips===0&&!helped
+const id=(i=level)=>mode==='daily'?'d'+day+'-'+i:'route-'+i
+const countGold=()=>names.filter((_,i)=>medals[id(i)]===2).length
+function message(a,b){$('message').innerHTML='<b>'+a+'</b>'+b}
+function info(){
+  if(T.done(state))return message('末班车发车了','全员上车，顺利到站。')
+  if(!trail.length&&level===0)return message('每列是一张双猫联票','轻点一列，先橘猫、后蓝猫。')
+  if(!trail.length)return message('<span class="violet">紫框联票，依次出发</span>','同色直接上车，异色找空位候车。')
+  if(T.blocked(state))return message('候车椅已满','队首没有能上车的猫了。')
+  if(state.cap===state.h.length)return message('满座也能上'+lines[state.line[state.i]].name+'号','点队首的'+catName(state.line[state.i])+'，不占候车椅。')
+  if(level===0&&state.n===2)return message('橘车还差最后一只','橘车开走，蓝猫会自动上车。')
+  if(state.cap===3)return message('本关已加一席','临时座位保留到本局结束。')
+  return message(lines[state.line[state.i]].name+'号还差 '+(3-state.n)+' 只','看上方车次，留好候车位。')
+}
+function stages(){
+  $('mode').innerHTML=(mode==='daily'?'今日五关':document.documentElement.dataset.trial==='friends'?'猫猫末班车':'联票挑战')+'<em></em><small>'+(level+1)+' / 5　'+names[level]+'</small>'
+  $('stops').innerHTML=names.map((n,k)=>{
+    const result=medals[id(k)]
+    return '<button class="stop '+(k===level?'active':result===2?'gold':result?'passed':'')+'" aria-label="第'+(k+1)+'关 '+n+(result===2?' 金票':result?' 已通过':'')+'" '+(k===level?'aria-current="step"':'')+' data-to="'+k+'"><span>'+(k===level||!result?k+1:result===2?'★':'✓')+'</span></button>'
+  }).join('')
+  $('badge').textContent=level===1?'01':'02'
+  $('leftText').innerHTML=level===1?'先练习双猫联票<small>第一关，三步学会换乘</small>':'挑战第二关<small>两张椅子，八班列车</small>'
+  if(mode==='daily'&&level!==1)$('leftText').innerHTML='挑战第二关<small>两张候车椅，试试今日排班</small>'
+  $('daily').textContent=mode==='daily'?'返回联票挑战':'今日五关'
+}
+function progress(){
+  $('progress').innerHTML='<span><i class="marker"></i><strong>联票</strong>从上到下</span><span>第 '+attempts+' 次 · '+trail.length+' 步</span>'+(gold()?'<span class="solo"><i class="miniTicket"></i> 金票挑战中</span>':'<span>已用帮助</span>')
+}
+function route(i=state.i,n=state.n){
+  const c=state.line[i]
+  $('route').innerHTML='<strong>'+(c?lines[c].name+'号':'已到站')+'</strong><div class="seq" aria-label="列车依次为 '+[...state.line].map(v=>lines[v].name).join('，')+'">'+[...state.line].map((v,j)=>'<span class="dot '+(j<i?'past':j===i?'next':'')+'">'+(j<i?'✓':symbol(v,19))+'</span>').join('')+'</div><span class="num">'+(c?n+'/3':'✓')+'</span>'
+}
+function renderBench(h){
+  $('seats').innerHTML=Array.from({length:state.cap},(_,i)=>'<div id="seat'+i+'" class="seat '+(i===2?'extra':'')+'" aria-label="'+(h[i]?catName(h[i]):'空位')+'">'+(h[i]?cat(h[i],i):'<i>＋</i>')+'</div>').join('')
+  $('seatLabel').className=state.cap===3?'extra':''
+  $('seatLabel').textContent=state.cap===3?'候车区 · 已加一席':'候车区'
+}
+function queues(){
+  const h=Math.min(104,Math.floor(269/Math.max(...original.q.map(q=>q.length))))
+  $('queues').style.setProperty('--height',h+'px')
+  $('queues').innerHTML=state.q.map((q,k)=>{
+    const lock=q&&!T.canStart(state,k)
+    const direct=state.h.length===state.cap&&T.matches(state,k)
+    const split=!lock&&T.linked(q)&&T.step(state,k).q[k].length===q.length-1
+    const desc=q?'，从前往后 '+[...q].map(c=>(T.linked(c)?'联票开始 ':'')+catName(c)).join('，'):'，已清空'
+    const classes=[!q?'empty':lock?'lock':'',direct?'express':'',split?'split':'',highlight===k?'recommend':''].filter(Boolean).join(' ')
+    const hintText=(lock?'，暂不可走':direct?'，可直接上车':'')+(split?'，第二只留在队首':'')
+    return '<button type="button" class="lane '+classes+'" aria-label="第'+(k+1)+'列'+desc+hintText+'" data-lane="'+(k+1)+'" '+(q?'':'disabled')+'>'+[...q].map((c,j)=>'<span class="stackcat '+(T.linked(c)?'duo':'')+'">'+cat(c.toUpperCase(),j+k)+(T.linked(c)?chain:'')+'</span>').join('')+'</button>'
+  }).join('')
+}
+function draw(){
+  stages();route();queues();renderBench(state.h);info();progress()
+  const c=state.line[state.i]
+  $('car').innerHTML=c?cabin(c,state.n):''
+  toolsUI()
+}
+function hide(){popup='';$('overlay').hidden=true;$('sheet').innerHTML=''}
+function modal(kind,title,body,options){
+  clearTimeout(nextMsg)
+  popup=kind
+  $('overlay').hidden=false
+  $('sheet').innerHTML=(['help','menu','assist'].includes(kind)?'<button aria-label="关闭" class="smallx" data-action="exit">×</button>':'')+'<h2 id="sheetTitle">'+title+'</h2>'+body+options.map(([text,cmd,cls])=>'<button data-action="'+cmd+'" class="'+(cls||'')+'">'+text+'</button>').join('')
+  $('sheet').querySelector('.major,button:not(.smallx)')?.focus({preventScroll:true})
+}
+function start(m,i){
+  if(working)return
+  level=i;mode=m;original=board(m,i);solve=T.solver();attempts=0;restart()
+}
+function restart(){
+  if(working)return
+  clearTimeout(nextMsg);hide();attempts++
+  state=T.first(original);trail=[];reversals=0;tips=0;helped=false;highlight=-1;offer=null
+  draw();fx('start')
+}
+function undo(){
+  if(working||!canUndo()||(popup&&popup!=='blocked'&&popup!=='assist'))return
+  clearTimeout(nextMsg);hide();highlight=-1;offer=null
+  reversals++
+  state={...trail.pop(),cap:helped?3:2}
+  draw();fx('back')
+  message('已撤回一步','本局撤回已用完。重开后恢复。')
+}
+function undoCanSave(){
+  return canUndo()&&!!solve({...trail[trail.length-1],cap:state.cap})
+}
+function hint(){
+  if(working||popup||!canHint())return
+  clearTimeout(nextMsg)
+  const path=solve(state)
+  if(!path){
+    const recover=undoCanSave()
+    const choices=recover?[['撤回一步 · 用掉 1 次撤回','undo','major'],['继续本局','exit']]:[['继续本局','exit','major'],['免费重开本关','again']]
+    const detail=recover?'撤回一步后还能通关。':!remaining('undo')?'本局撤回已用完。':'只撤回一步仍然走不通。'
+    modal('assist','这条路走不通了','<p>'+detail+'<br>没给出下一步，未扣提示次数。</p>',choices)
+    return
+  }
+  tips++;highlight=path[0];queues();progress();toolsUI()
+  const v=state.q[highlight]
+  const split=T.linked(v)&&T.step(state,highlight).q[highlight].length===v.length-1
+  message('试试第 '+(highlight+1)+' 列',split?catName(v[0])+'先走，'+catName(v[1])+'留在队首。':T.linked(v)?'联票，'+catName(v[0])+'先走，'+catName(v[1])+'跟上。':T.color(v)===state.line[state.i]?'单猫票，直接上车。':'给后面的猫让个位置。')
+  fx('tick')
+}
+function addSeat(){
+  if(working||popup!=='blocked'||!offer||helped)return
+  const chosen=offer
+  hide();helped=true;offer=null;highlight=-1
+  state=chosen.state;trail.length=chosen.keep
+  draw();message('多一张椅子，继续走！',chosen.back?'已回退 '+chosen.back+' 步，新座位本局有效。':'原地复活，绿座本局有效。')
+  fx('start')
+}
+function result(){
+  if(T.done(state)){
+    const amount=gold()?2:1
+    medals[id()]=Math.max(medals[id()]||0,amount)
+    try{localStorage.setItem(storeKey,JSON.stringify(medals))}catch{}
+    stages()
+    const all=names.every((_,k)=>medals[id(k)])
+    const title=level===0?'学会了，发车！':all&&countGold()===5?'五张金票集齐！':all?'五站全通！':'第 '+(level+1)+' 站完成'
+    const body='<div class="medal">'+cat(gold()?'O':'G',5)+'</div>'+(gold()?'<span class="goldTicket">★ 本关金票</span>':'<span class="tag">顺利通关</span>')+'<p>第 '+attempts+' 次尝试，走了 '+trail.length+' 步<br>'+(gold()?'未使用任何帮助':('撤回 '+reversals+' 次 · 提示 '+tips+' 次'+(helped?' · 加座复活':'')))+'</p>'+(gold()?'<p class="ticketTip">本线路已收集 '+countGold()+' / 5 张金票</p>':'<p class="ticketTip">重开后不使用帮助通关，就能拿金票。</p>')
+    const next=level<4?['下一站 · '+names[level+1],'next','major']:!all?['去未完成的车站','other','major']:[mode==='daily'?'挑战联票五关':'挑战今日五关','toggle','major']
+    modal('clear',title,body,[next,[gold()?'再玩这关':'再试一次，挑战金票','again'],['选关与金票','menu']])
+  }else if(T.blocked(state)){
+    fx('oops')
+    offer=level>0&&!helped?T.rescue(state,trail,solve):null
+    const msg='候车椅已满，所有队首都没有'+catName(state.line[state.i])+'。'
+    const action=[]
+    if(offer&&offer.keep>0){
+      action.push(['免费复活体验 · 加一席','revive','rescue'])
+    }else offer=null
+    if(canUndo())action.push(['撤回一步 · 剩 '+remaining('undo')+' 次','undo'])
+    action.push(['免费重开本关','again','major'])
+    let details=offer?'<p class="ticketTip"><b>'+(offer.back?'回退 '+offer.back+' 步后增加一张候车椅':'原地增加一张候车椅')+'</b><br>本局一次，座位保留到本局结束。<br>试玩免费，无需看广告。</p>':''
+    modal('blocked','站台堵住了','<div class="medal">'+cat('B')+'</div><p>已发走 '+state.i+' / '+state.line.length+' 班车 · 走了 '+trail.length+' 步<br>'+msg+'</p>'+details,action)
+  }
+}
+async function move(k){
+  if(working||popup||!state.q[k])return
+  clearTimeout(nextMsg)
+  const events=[],before=state,after=T.step(state,k,events)
+  if(!after){
+    message('这只'+catName(state.q[k][0])+'要等空位','先点队首的'+catName(state.line[state.i])+'，可以直接上车。')
+    motion($('queues').children[k],[{transform:'translateX(-4px)'},{transform:'translateX(4px)'},{transform:'none'}],170)
+    nextMsg=setTimeout(info,1800);fx('oops');return
+  }
+  working=true;panel.classList.add('busy');trail.push(before);highlight=-1
+  const lane=$('queues').children[k]
+  let bench=before.h
+  state=after
+  try{
+    for(const e of events){
+      if(e.to==='depart'){
+        fx('go')
+        await motion($('car'),[{transform:'translateX(0)'},{transform:'translateX(108%)'}],195)
+        $('car').innerHTML=e.next?cabin(e.next,0):''
+        route(e.i,0)
+        if(e.next)await motion($('car'),[{transform:'translateX(-105%)'},{transform:'translateX(0)'}],190)
+        continue
+      }
+      const src=e.from==='wait'?$('seat'+e.index):lane.children[e.index]
+      const dst=$((e.to==='wait'?'seat':'car')+e.spot)
+      if(src)src.style.visibility='hidden'
+      fx('tick')
+      await fly(src,dst,e.c)
+      if(e.to==='car')dst.innerHTML=cat(e.c)
+      else bench+=e.c
+      if(e.from==='wait')bench=bench.slice(0,e.index)+bench.slice(e.index+1)
+      renderBench(bench)
+    }
+  }finally{
+    panel.querySelectorAll('.flycat').forEach(x=>x.remove())
+    working=false;panel.classList.remove('busy');draw();result()
+    if(!popup&&T.linked(before.q[k])&&state.q[k].length===before.q[k].length-1){
+      message(catName(before.q[k][0])+'先走了',catName(state.q[k][0])+'留队首。'+catName(state.line[state.i])+'可直接上车。')
+      nextMsg=setTimeout(info,2400)
+    }
+  }
+}
+function rules(){
+  if(working)return
+  modal('help','双猫联票','<div class="ribbonDemo"><span>'+cat('O')+cat('B')+'</span><b>›</b><small>紫框内从上到下依次走<br>第二只没位置就留在队首</small></div><p class="tip">① 点一列，同色上车，坐满三只发车。异色先坐候车椅，等同色车来自动上车。<br>② 联票第一只让列车发走时，第二只按下一班车的颜色判断。<br>③ <b>椅子坐满，同色仍可直接上车。</b>只有满座且所有队首都没有同色猫时才会卡住。</p><p class="ticketTip">每局撤回一次、提示一次，最多加座复活一次。<br>重开免费，次数重置。不用帮助通关得金票。</p>',[['明白了，发车','exit','major'],['去第一关练习','teach']])
+}
+function menu(){
+  if(working)return
+  const cells=names.map((_,i)=>'<i class="'+(medals[id(i)]===2?'gold':medals[id(i)]?'won':'')+'">'+(medals[id(i)]===2?'★':medals[id(i)]?'✓':i+1)+'</i>').join('')
+  modal('menu',mode==='daily'?'今日五关':'联票挑战','<p>已经收集 '+countGold()+' / 5 张金票</p><div class="tokens">'+cells+'</div><p class="ticketTip">每关独立。按顶部站号选关。<br>重开后不使用任何帮助通关，可得金票。</p>',[['继续本局','exit','major'],[mode==='daily'?'联票挑战 · 从第二关开始':'今日五关 · 每日换排班','toggle'],['双猫联票玩法','rules'],['第一关练习','teach']])
+}
+const toggle=()=>start(mode==='daily'?'challenge':'daily',mode==='daily'?1:0)
+$('sheet').onclick=e=>{
+  const a=e.target.closest('button')?.dataset.action
+  if(!a||working)return
+  if(a==='exit')hide()
+  if(a==='again')restart()
+  if(a==='next')start(mode,level+1)
+  if(a==='undo')undo()
+  if(a==='revive')addSeat()
+
+  if(a==='rules')rules()
+  if(a==='menu')menu()
+  if(a==='toggle')toggle()
+  if(a==='other')start(mode,names.findIndex((_,i)=>!medals[id(i)]))
+  if(a==='teach')start(mode,0)
+}
+$('queues').onclick=e=>{
+  const el=e.target.closest('button[data-lane]')
+  if(el)move(Number(el.dataset.lane)-1)
+}
+$('stops').onclick=e=>{
+  const el=e.target.closest('button[data-to]')
+  if(el&&!working&&!popup&&Number(el.dataset.to)!==level)start(mode,Number(el.dataset.to))
+}
+$('clip').onclick=()=>{if(!popup)start(mode,level===1?0:1)}
+$('daily').onclick=()=>{if(!popup)toggle()}
+$('mode').onclick=()=>{if(!popup)menu()}
+$('help').onclick=()=>{if(!popup)rules()}
+$('sound').onclick=()=>{quiet=!quiet;iconSound();fx('tick')}
+$('hint').onclick=hint
+$('undo').onclick=()=>{if(!popup)undo()}
+$('restart').onclick=()=>{if(!popup)restart()}
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&['assist','help','menu'].includes(popup)){hide();return}
+  if(popup&&e.key==='Tab'){
+    const buttons=[...$('sheet').querySelectorAll('button')]
+    if(!buttons.length)return
+    const i=buttons.indexOf(document.activeElement)
+    e.preventDefault()
+    buttons[(i+(e.shiftKey?-1:1)+buttons.length)%buttons.length].focus({preventScroll:true});return
+  }
+  if(e.repeat||e.altKey||e.ctrlKey||e.metaKey||working||popup)return
+  if(/^[1-5]$/.test(e.key))move(Number(e.key)-1)
+  if(e.key==='Backspace'){e.preventDefault();undo()}
+})
+window.addEventListener('resize',fit)
+$('sky').innerHTML=city()
+$('mascot').innerHTML=conductor()
+$('restart').innerHTML=icons.restart+'重开'
+$('restart').title='免费重开，恢复本关所有次数'
+function entry(){
+  if(location.hash==='#daily')start('daily',0)
+  else start('challenge',/^#[1-5]$/.test(location.hash)?Number(location.hash[1])-1:document.documentElement.dataset.trial==='friends'?0:1)
+}
+fit();iconSound();entry()
+window.addEventListener('hashchange',entry)
+
+
+</script>
+</body>
+</html>
