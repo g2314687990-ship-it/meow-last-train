@@ -497,6 +497,18 @@ footer button .uses{padding:2px 5px;font-size:14px}
 #studyFoot .note p{font-size:16px}
 #studyFoot .minorBar span{font-size:14.5px;}
 
+
+#coachTicket,#poster.teaching #clip,#poster.teaching #daily,#poster.teaching #tagline{display:none}
+#poster.teaching #coachTicket{display:block;width:318px;background:#fff6de;border-radius:18px;border:3px solid var(--ink);box-shadow:0 5px var(--ink);margin-top:-14px;position:relative;overflow:hidden;text-align:left}
+#coachTicket h2{display:block;font-size:20px;margin:0;color:#3e2c42;padding:8px 5px;background:#ffdb73;border-bottom:2px dashed #a16f43;text-align:center}
+#coachTicket div{display:flex;align-items:center;gap:13px;margin:0 13px;padding:9px 0}
+#coachTicket div+div{border-top:2px dashed #e0be97}
+#coachTicket i{width:37px;height:37px;background:#b4e9cc;color:#076547;display:grid;place-items:center;font:900 26px/1 Arial;border-radius:50%;border:2px solid}
+#coachTicket div+div i{background:#ffdbbf;color:#a83122}
+#coachTicket p{font-size:15px;font-weight:600;line-height:1.48;margin:0}
+#coachTicket p b{display:block;font-size:17px;color:#1f654c}
+#coachTicket div+div b{color:#963b2c}
+
 </style>
 </head>
 <body>
@@ -509,6 +521,11 @@ footer button .uses{padding:2px 5px;font-size:14px}
     <div class="tagline" id="tagline">两张候车椅，接 54 只猫回家</div>
     <button class="ticket" id="clip"><span class="punch" id="badge"></span><span id="leftText"></span></button>
     <button class="daily" id="daily">今日排班</button>
+    <section id="coachTicket">
+      <h2>椅子坐满后，看每列第一只</h2>
+      <div><i>↑</i><p><b>还能走</b>有同色猫，它可以直接上车。</p></div>
+      <div><i>×</i><p><b>堵住了</b>都不同色，后面的猫也出不来。</p></div>
+    </section>
   </aside>
   <main id="panel">
     <div id="studyHead"></div>
@@ -1575,6 +1592,7 @@ const studyTitle=(title,sub,action,text)=>'<div class="eventTitle"><strong>'+tit
 function resetStudy(){
  if(!study&&!panel.classList.contains('explaining'))return
  study=null
+ $('poster').classList.remove('teaching')
  panel.classList.remove('explaining','jam','lesson','rewind','safeMove')
  $('studyHead').innerHTML='';$('studyFoot').innerHTML=''
  $('queues').className=''
@@ -1587,7 +1605,7 @@ function resetStudy(){
 function prepareStudy(mode,head){
  clearTimeout(nextMsg);pendingTap=-1;burstId++;$('scoreFx').innerHTML=''
  $('overlay').hidden=true;$('sheet').innerHTML=''
- lockPanel(false);$('poster').inert=true
+ lockPanel(false);$('poster').inert=true;$('poster').classList.add('teaching')
  popup=mode
  panel.classList.add('explaining','extreme')
  panel.classList.remove('jam','lesson','rewind','safeMove','fullPlayable')
@@ -1891,6 +1909,7 @@ $('studyFoot').onclick=studyClick
 
 
 
+
 ;
 function rules(){
  modal('help','双猫联票','<div class="ribbonDemo"><span>'+cat('O')+cat('B')+'</span><b>›</b><small>紫框内从上到下依次走<br>第二只没位置就留在队首</small></div><p class="tip">① 每列只能从最上面的猫开始走。同色上车，坐满三只发车。异色先候车，等同色车来自动上车。<br>② 联票第一只让列车发走时，第二只按下一班车的颜色判断。<br>③ <b>椅子坐满，同色仍可直接上车。</b>只有满座且队首都没有同色猫时才会堵住。</p><p class="ticketTip">每局撤回一次、提示一次、免费复活一次。复活原地加座，额外送一步引导。<br>不用帮助通关就能拿金票。</p>',[['试试为什么会堵车','demo','major'],['返回游戏','exit'],['第一关练习','teach','linkAction']])
@@ -1913,7 +1932,7 @@ function welcome(){
  const label=level?'第 2 关 · 终极换乘':'第 1 关 · 首班试乘'
  const art='<div class="cover"><div class="lineNo">喵城地铁 · 2.1.1</div><div class="boss">'+conductor()+'</div><div class="coverName"><span>猫猫</span><br>末班车</div></div>'
  const content=art+'<p class="boardTitle">'+(Ledger.selftest?'测试局 · ':friend?'好友挑战 · ':'')+label+'</p>'+
-  '<p class="playGuide">'+(friend?'好友'+caption(challenge)+'<br>':'')+'队首同色就上车，异色坐椅子。<br>椅子坐满，队首也没同色猫，才会堵车。</p>'+
+  '<p class="playGuide">'+(friend?'好友'+caption(challenge)+'<br>':'')+'队首同色就上车，异色坐椅子。<br>三只坐满发车，紫框里的两只依次走。<br>椅子坐满，队首也没同色猫，才会堵车。</p>'+
   (count?'<p class="recover">找到本机 2.0 的 <b>'+count+' 局</b>战绩，可一起补传。</p>':'')+
   '<p class="disclose">选择同步后，站长可查看匿名试玩统计。<br>不读取微信昵称和头像，随时可以关闭。</p>'
  const opts=count?[['补传 '+count+' 局并开始同步','recover','major'],['仅同步新战绩','join']]:[['开始挑战 · 同步战绩','join','major']]
@@ -2080,8 +2099,10 @@ window.addEventListener('hashchange',entry)
 
 
 
+
 </script>
 </body>
 </html>
+
 
 
