@@ -954,8 +954,8 @@ async function cardArt(t){
  txt('同色上车，三只发车',105,991,29,'#70556a')
  txt('满座时同色仍能上车',105,1037,29,'#70556a')
  const qr=MetroQR.create(url,{errorCorrectionLevel:'Q'}),n=qr.modules.size
- const d=Math.floor(334/(n+8)),x=Math.round(695-n*d/2),y=Math.round(930-n*d/2)
- rounded(c,524,759,342,342,20,'#ffffff',navy,4)
+ const d=Math.floor(350/(n+8)),x=Math.round(694-n*d/2),y=Math.round(930-n*d/2)
+ rounded(c,515,751,358,358,20,'#ffffff',navy,4)
  c.fillStyle='#11102b'
  for(let row=0;row<n;row++)for(let col=0;col<n;col++)if(qr.modules.get(row,col))c.fillRect(x+col*d,y+row*d,d,d)
  txt('手机竖屏    ·    打开即玩    ·    无需安装',480,1202,28,navy,'center')
